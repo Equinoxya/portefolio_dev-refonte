@@ -144,13 +144,19 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--paper);
-  border-bottom: 1px solid transparent;
+  background: var(--bg);
+  border-bottom: 2.5px solid transparent;
   transition: border-color 0.2s;
 }
 
 .nav.scrolled {
   border-color: var(--line);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 
 .nav-inner {
@@ -177,8 +183,8 @@ onBeforeUnmount(() => {
 .links a {
   padding: 0.5rem 0.75rem;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 0.975rem;
   color: var(--muted);
   transition: color 0.15s;
 }
@@ -191,7 +197,8 @@ onBeforeUnmount(() => {
 .links a.active {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--blue);
+  text-decoration-color: var(--berry);
+  text-decoration-style: wavy;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.45em;
 }
@@ -209,11 +216,11 @@ onBeforeUnmount(() => {
   /* 44px : cible tactile recommandée sur iOS et Android */
   min-width: 2.75rem;
   height: 2.75rem;
-  border-radius: var(--radius);
-  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
   background: none;
   cursor: pointer;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, background-color 0.15s;
 }
 
 .lang {
@@ -226,6 +233,7 @@ onBeforeUnmount(() => {
 .lang:hover,
 .icon-btn:hover {
   border-color: var(--line);
+  background: var(--card);
 }
 
 .icon-btn svg {
@@ -251,8 +259,8 @@ onBeforeUnmount(() => {
     right: 0;
     flex-direction: column;
     padding: 0.5rem 1.25rem 1rem;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    border-bottom: var(--border);
     display: none;
   }
   .links.open {

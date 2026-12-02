@@ -23,9 +23,9 @@ const { t } = useLang()
   top: -4rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--bg);
   font-weight: 700;
   text-decoration: none;
 }

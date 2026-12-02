@@ -37,7 +37,7 @@ const dict = {
     menuClose: 'Fermer le menu',
     switchLang: 'Read in English',
 
-    heroRole: 'Conceptrice développeuse intégratrice IA, en formation à la Metz Numeric School.',
+    heroRole: 'Je crée des applications web, et je leur apprends deux ou trois choses avec l\'IA.',
     heroBio:
       "Je conçois des applications web et j'y intègre de l'IA quand elle sert vraiment : modèles de machine learning, LLM exécutés en local, interfaces soignées. Illustratrice à côté, j'accorde autant d'attention au rendu qu'au code.",
     seeProjects: 'Voir les projets',
@@ -46,6 +46,15 @@ const dict = {
     cvHint: ' (PDF, 333 Ko)',
     location: 'Thionville et Metz',
     portraitAlt: "Portrait d'Ophélie Bellissens",
+    player: 'Joueuse 1',
+    cardClass: 'Classe',
+    cardClassValue: 'Développeuse web et IA',
+    cardZone: 'Zone',
+    cardGear: 'Équipement',
+    cardQuest: 'Quête en cours',
+    cardQuestValue: 'Titre RNCP Concepteur Développeur Intégrateur IA',
+    done: 'Terminée',
+    inProgress: 'En cours',
 
     projectsTitle: 'Projets',
     projectsIntro: "Applications web, intégrations d'IA et sites clients, avec le code source quand il est public.",
@@ -53,7 +62,7 @@ const dict = {
     code: 'Code source',
     newTab: 'nouvel onglet',
     techLabel: 'Technologies',
-    olderTitle: 'Projets de formation, 2022 à 2023',
+    olderTitle: 'Premiers niveaux : projets de formation, 2022 à 2023',
     previewOf: 'Aperçu du projet',
 
     skillsTitle: 'Compétences',
@@ -98,7 +107,7 @@ const dict = {
     menuClose: 'Close menu',
     switchLang: 'Lire en français',
 
-    heroRole: 'AI application designer and developer, currently training at Metz Numeric School, France.',
+    heroRole: 'I build web apps, and teach them a thing or two with AI.',
     heroBio:
       'I build web applications and add AI where it actually helps: machine learning models, LLMs running locally, carefully made interfaces. I also illustrate, so I care as much about how things look as about the code.',
     seeProjects: 'See my projects',
@@ -107,6 +116,15 @@ const dict = {
     cvHint: ' (PDF in French, 333 KB)',
     location: 'Thionville and Metz, France',
     portraitAlt: 'Portrait of Ophélie Bellissens',
+    player: 'Player 1',
+    cardClass: 'Class',
+    cardClassValue: 'Web and AI developer',
+    cardZone: 'Zone',
+    cardGear: 'Gear',
+    cardQuest: 'Current quest',
+    cardQuestValue: 'AI Application Designer and Developer qualification',
+    done: 'Completed',
+    inProgress: 'In progress',
 
     projectsTitle: 'Projects',
     projectsIntro: 'Web apps, AI integrations and client websites, with source code when it is public.',
@@ -114,7 +132,7 @@ const dict = {
     code: 'Source code',
     newTab: 'new tab',
     techLabel: 'Technologies',
-    olderTitle: 'Training projects, 2022 to 2023',
+    olderTitle: 'Early levels: training projects, 2022 to 2023',
     previewOf: 'Preview of',
 
     skillsTitle: 'Skills',

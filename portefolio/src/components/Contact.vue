@@ -1,7 +1,8 @@
 <template>
   <section id="contact" class="section" aria-labelledby="contact-title">
-    <div class="container split">
-      <header>
+    <div class="container">
+      <div class="panel block">
+      <header class="intro">
         <h2 id="contact-title" class="section-title">{{ t.contactTitle }}</h2>
         <p class="section-intro">{{ t.contactLead }}</p>
         <ul class="channels">
@@ -68,6 +69,7 @@
           <RouterLink :to="page('legal')" class="text-link">{{ t.learnMore }}</RouterLink>
         </p>
       </form>
+      </div>
     </div>
   </section>
 </template>
@@ -170,6 +172,40 @@ async function envoyer() {
 </script>
 
 <style scoped>
+.panel {
+  --lift: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  overflow: hidden;
+}
+
+.intro {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-right: var(--border);
+  background-color: var(--sun);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  color: #2a1848;
+}
+
+.intro .section-intro {
+  color: #2a1848;
+}
+
+.form {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+@media (max-width: 820px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    border-right: 0;
+    border-bottom: var(--border);
+  }
+}
+
 .channels {
   display: grid;
   gap: 0.6rem;
@@ -185,7 +221,6 @@ async function envoyer() {
 }
 
 .channels a:hover {
-  color: var(--blue);
   text-decoration: underline;
 }
 
@@ -198,8 +233,7 @@ async function envoyer() {
 .form {
   display: grid;
   gap: 0.25rem;
-  max-width: 42rem;
-}
+  }
 
 .row {
   display: grid;
@@ -221,15 +255,10 @@ input,
 textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
-  transition: border-color 0.15s;
-}
-
-:root[data-theme='dark'] input,
-:root[data-theme='dark'] textarea {
-  background: var(--paper-2);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  transition: box-shadow 0.15s;
 }
 
 textarea {
@@ -237,16 +266,10 @@ textarea {
   min-height: 9rem;
 }
 
-input:hover,
-textarea:hover {
-  border-color: var(--muted);
-}
-
 input:focus,
 textarea:focus {
-  outline: 2px solid var(--blue);
-  outline-offset: 0;
-  border-color: var(--blue);
+  outline: none;
+  box-shadow: 4px 4px 0 var(--grape);
 }
 
 input[aria-invalid='true'],
@@ -265,7 +288,8 @@ textarea[aria-invalid='true'] {
   margin-bottom: 1rem;
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--danger);
-  background: color-mix(in srgb, var(--danger) 7%, var(--paper));
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--danger) 8%, var(--card));
 }
 
 .resume-titre {

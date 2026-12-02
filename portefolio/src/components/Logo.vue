@@ -17,7 +17,7 @@
  * Monogramme OB — surimpression deux encres.
  * Le O et le B sont tracés séparément ; leur croisement produit une troisième
  * teinte via mix-blend-mode (multiply en clair, screen en sombre).
- * Les encres et le mode de fusion viennent des tokens --pink, --blue et --blend de main.css.
+ * Les encres et le mode de fusion viennent des tokens --berry, --grape et --blend de main.css.
  */
 </script>
 
@@ -29,12 +29,12 @@
 }
 
 .ink-o {
-  stroke: var(--pink);
+  stroke: var(--berry);
   mix-blend-mode: var(--blend);
 }
 
 .ink-b {
-  stroke: var(--blue);
+  stroke: var(--grape);
   mix-blend-mode: var(--blend);
 }
 
