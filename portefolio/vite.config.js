@@ -10,7 +10,7 @@ export default defineConfig({
     vue(),
     Sitemap({
       hostname: 'https://equipouet.com', 
-      dynamicRoutes: ['/mentions-legales'],
+      dynamicRoutes: ['/mentions-legales', '/en', '/en/legal-notice'],
     }),
   ],
   resolve: {

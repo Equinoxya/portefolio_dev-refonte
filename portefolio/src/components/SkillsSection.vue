@@ -1,52 +1,55 @@
 <template>
   <section id="competences" class="section band" aria-labelledby="competences-title">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Compétences</p>
-          <h2 id="competences-title" class="section-title">Ma <em>boîte à outils</em></h2>
-        </div>
-        <p class="section-intro">Du modèle de données à l'interface, avec une spécialisation en intelligence artificielle.</p>
-      </div>
+    <div class="container split">
+      <header>
+        <h2 id="competences-title" class="section-title">{{ t.skillsTitle }}</h2>
+        <p class="section-intro">{{ t.skillsIntro }}</p>
+      </header>
 
-      <div class="groups" data-stagger>
-        <article v-for="g in groupes" :key="g.titre" v-spot class="group">
-          <span class="num" aria-hidden="true">{{ g.num }}</span>
-          <h3>{{ g.titre }}</h3>
-          <p>{{ g.texte }}</p>
-          <ul>
-            <li v-for="s in g.outils" :key="s">{{ s }}</li>
-          </ul>
-        </article>
-      </div>
+      <dl class="groups">
+        <div v-for="g in groupes" :key="l(g.titre)" class="group">
+          <dt>
+            <span class="name">{{ l(g.titre) }}</span>
+            <span class="hint">{{ l(g.texte) }}</span>
+          </dt>
+          <dd>
+            <ul>
+              <li v-for="s in g.outils" :key="s">{{ s }}</li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 </template>
 
 <script setup>
+import { useLang } from '../i18n.js'
+
+const { t, l } = useLang()
+
 const groupes = [
   {
-    num: '01',
-    titre: 'IA & données',
-    texte: 'Classification, NLP, vision par ordinateur et LLM exécutés en local.',
+    titre: { fr: 'IA et données', en: 'AI and data' },
+    texte: {
+      fr: 'Classification, NLP, vision par ordinateur et LLM exécutés en local.',
+      en: 'Classification, NLP, computer vision and locally run LLMs.',
+    },
     outils: ['Python', 'scikit-learn', 'TensorFlow / Keras', 'Pandas', 'OpenCV', 'Ollama', 'Streamlit'],
   },
   {
-    num: '02',
     titre: 'Back-end',
-    texte: 'API REST, ORM et architecture en couches.',
+    texte: { fr: 'API REST, ORM et architecture en couches.', en: 'REST APIs, ORMs and layered architecture.' },
     outils: ['Django', 'Flask', 'SQLAlchemy', 'Node.js', 'API REST'],
   },
   {
-    num: '03',
     titre: 'Front-end',
-    texte: 'Interfaces responsives, accessibles et rapides.',
+    texte: { fr: 'Interfaces responsives, accessibles et rapides.', en: 'Responsive, accessible and fast interfaces.' },
     outils: ['Vue.js', 'React', 'TypeScript', 'JavaScript', 'HTML / CSS', 'Tailwind'],
   },
   {
-    num: '04',
-    titre: 'Bases & DevOps',
-    texte: 'Modélisation, versionnement et déploiement.',
+    titre: { fr: 'Bases de données et DevOps', en: 'Databases and DevOps' },
+    texte: { fr: 'Modélisation, versionnement et déploiement.', en: 'Data modelling, version control and deployment.' },
     outils: ['MySQL', 'PostgreSQL', 'MongoDB', 'Git / GitHub', 'Docker', 'GitHub Actions'],
   },
 ]
@@ -54,79 +57,45 @@ const groupes = [
 
 <style scoped>
 .band {
-  background: color-mix(in srgb, var(--surface) 65%, transparent);
-  backdrop-filter: blur(6px);
-  border-block: 1px solid var(--line);
-}
-
-.groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 1.25rem;
+  background: var(--paper-2);
 }
 
 .group {
-  position: relative;
-  padding: 1.75rem 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--bg);
-  transition: border-color 0.3s, transform 0.35s var(--ease), box-shadow 0.35s, opacity 0.7s var(--ease);
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
-.group:hover {
-  border-color: transparent;
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-hover);
+.group:first-child {
+  padding-top: 0.25rem;
+  border-top: 0;
 }
 
-.num {
+.name {
   display: block;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 2.6rem;
-  line-height: 1;
-  background: var(--grad);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: background-position 1s var(--ease);
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
-.group:hover .num {
-  background-position: -100% 0;
-}
-
-.group h3 {
-  margin-top: 0.75rem;
-  font-size: 1.45rem;
-}
-
-.group p {
-  margin-top: 0.5rem;
-  font-size: 0.95rem;
+.hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
-.group:hover li {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-}
-
-.group ul {
+dd ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1.25rem;
+  gap: 0.4rem 1.4rem;
+  font-weight: 500;
 }
 
-.group li {
-  transition: border-color 0.2s, color 0.2s;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-size: 0.82rem;
-  font-weight: 600;
+@media (max-width: 640px) {
+  .group {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

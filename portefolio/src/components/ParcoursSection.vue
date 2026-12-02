@@ -1,22 +1,25 @@
 <template>
   <section id="parcours" class="section" aria-labelledby="parcours-title">
-    <div class="container layout">
-      <div class="intro">
-        <p class="eyebrow">Parcours</p>
-        <h2 id="parcours-title" class="section-title">Formations <em>&amp; stages</em></h2>
-        <p class="section-intro">
-          Deux titres RNCP pour passer de l'intégration web à la conception d'applications intégrant de l'IA.
-        </p>
-      </div>
+    <div class="container split">
+      <header>
+        <h2 id="parcours-title" class="section-title">{{ t.pathTitle }}</h2>
+        <p class="section-intro">{{ t.pathIntro }}</p>
+      </header>
 
-      <ol class="timeline">
-        <li v-for="e in etapes" :key="e.titre" class="step">
-          <span class="marker" :class="e.type" aria-hidden="true"></span>
-          <p class="date">{{ e.date }} <span class="type">· {{ e.type === 'stage' ? 'Stage' : 'Formation' }}</span></p>
-          <h3>{{ e.titre }}</h3>
-          <p class="org">{{ e.org }}</p>
-          <a v-if="e.lien" :href="e.lien" class="site" target="_blank" rel="noopener noreferrer">Voir le site<span class="sr-only"> (nouvel onglet)</span> ↗</a>
-          <p v-if="e.description" class="desc">{{ e.description }}</p>
+      <ol class="steps">
+        <li v-for="e in etapes" :key="l(e.titre)" class="step">
+          <p class="date">
+            {{ l(e.date) }}<br />
+            <span class="type">{{ e.type === 'stage' ? t.internship : t.training }}</span>
+          </p>
+          <div>
+            <h3>{{ l(e.titre) }}</h3>
+            <p class="org">{{ l(e.org) }}</p>
+            <p class="desc">{{ l(e.description) }}</p>
+            <a v-if="e.lien" :href="e.lien" class="text-link site" target="_blank" rel="noopener noreferrer">
+              {{ t.site }}<span class="sr-only"> ({{ t.newTab }})</span>
+            </a>
+          </div>
         </li>
       </ol>
     </div>
@@ -24,185 +27,96 @@
 </template>
 
 <script setup>
+import { useLang } from '../i18n.js'
+
+const { t, l } = useLang()
+
 const etapes = [
   {
     type: 'stage',
-    date: 'Sept. – oct. 2026',
-    titre: 'Stage développeuse web',
-    org: 'Préface Bijoux — bijouterie et atelier, Metz',
-    description:
-      "Deux missions pour la même bijouterie. Site vitrine : intégration HTML/CSS responsive, référencement local (JSON-LD, Open Graph, balises canoniques), accessibilité, avis Google, prise de rendez-vous en ligne, Google Analytics et création de la page Facebook. Boutique en ligne Les Inséparables (Shopify, environ 360 produits) : quatre sections Liquid sur mesure avec contenu distinct par taille d'écran, fil d'Ariane balisé en JSON-LD, audit SEO de 247 pages et 952 images, mise en place de la Search Console, automatisation Shopify Flow pour retirer du sitemap les URL générées par la personnalisation produit, correction des erreurs bloquant le catalogue sur Google Merchant Center et documentation de passation.",
+    date: { fr: 'Sept. à oct. 2026', en: 'Sept. to Oct. 2026' },
+    titre: { fr: 'Stage développeuse web', en: 'Web developer internship' },
+    org: { fr: 'Préface Bijoux, bijouterie et atelier à Metz', en: 'Préface Bijoux, jewellery shop and workshop in Metz' },
+    description: {
+      fr: "Deux missions pour la même bijouterie. Site vitrine : intégration HTML/CSS responsive, référencement local (JSON-LD, Open Graph, balises canoniques), accessibilité, avis Google, prise de rendez-vous en ligne, Google Analytics et création de la page Facebook. Boutique en ligne Les Inséparables (Shopify, environ 360 produits) : quatre sections Liquid sur mesure avec contenu distinct par taille d'écran, fil d'Ariane balisé en JSON-LD, audit SEO de 247 pages et 952 images, mise en place de la Search Console, automatisation Shopify Flow pour retirer du sitemap les URL générées par la personnalisation produit, correction des erreurs bloquant le catalogue sur Google Merchant Center et documentation de passation.",
+      en: 'Two assignments for the same jeweller. Showcase website: responsive HTML/CSS build, local SEO (JSON-LD, Open Graph, canonical tags), accessibility, Google reviews, online booking, Google Analytics and the Facebook page. Les Inséparables online store (Shopify, about 360 products): four custom Liquid sections with different content per screen size, JSON-LD breadcrumbs, an SEO audit of 247 pages and 952 images, Search Console setup, a Shopify Flow automation removing product-customisation URLs from the sitemap, fixing the errors that blocked the catalogue on Google Merchant Center, and handover documentation.',
+    },
     lien: 'https://www.prefacebijoux.com',
   },
   {
     type: 'formation',
-    date: '2026 – en cours',
-    titre: 'Titre RNCP Concepteur Développeur Intégrateur IA',
+    date: { fr: '2026, en cours', en: '2026, ongoing' },
+    titre: {
+      fr: 'Titre RNCP Concepteur Développeur Intégrateur IA',
+      en: 'AI Application Designer and Developer (RNCP level 6)',
+    },
     org: 'Metz Numeric School',
-    description:
-      "Applications sécurisées en architecture multicouche, bases de données SQL et NoSQL, intégration de modèles d'IA, déploiement en démarche Agile et DevOps.",
+    description: {
+      fr: "Applications sécurisées en architecture multicouche, bases de données SQL et NoSQL, intégration de modèles d'IA, déploiement en démarche Agile et DevOps.",
+      en: 'Secure multi-tier applications, SQL and NoSQL databases, integrating AI models, and deployment with Agile and DevOps practices.',
+    },
   },
   {
     type: 'formation',
     date: '2022 – 2023',
-    titre: 'Titre RNCP Développeur Web',
+    titre: { fr: 'Titre RNCP Développeur Web', en: 'Web Developer (RNCP level 5)' },
     org: 'OpenClassrooms',
-    description: "Interfaces utilisateur, architecture applicative, référencement et optimisation des performances.",
+    description: {
+      fr: 'Interfaces utilisateur, architecture applicative, référencement et optimisation des performances.',
+      en: 'User interfaces, application architecture, SEO and performance optimisation.',
+    },
   },
 ]
 </script>
 
 <style scoped>
-.layout {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: start;
-}
-
-.intro {
-  position: sticky;
-  top: 6rem;
-}
-
-.intro .section-intro {
-  margin-top: 1.25rem;
-}
-
-.timeline {
-  list-style: none;
-  position: relative;
-  padding-left: 2rem;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 0.4rem;
-  top: 0.6rem;
-  bottom: 0.6rem;
-  width: 2px;
-  background: var(--line);
-  border-radius: 2px;
-}
-
-/* La ligne se remplit au fil du défilement (navigateurs compatibles) */
-.timeline::after {
-  content: '';
-  position: absolute;
-  left: 0.4rem;
-  top: 0.6rem;
-  bottom: 0.6rem;
-  width: 2px;
-  background: linear-gradient(var(--accent), var(--lilac));
-  border-radius: 2px;
-  box-shadow: 0 0 12px var(--accent);
-  transform-origin: top;
-}
-
-@supports (animation-timeline: view()) {
-  .timeline::after {
-    animation: fill-line linear both;
-    animation-timeline: view();
-    animation-range: entry 20% cover 60%;
-  }
-}
-
-@keyframes fill-line {
-  from {
-    transform: scaleY(0);
-  }
-}
-
 .step {
-  position: relative;
-  padding: 0 0 2.5rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.5rem 2rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
 }
 
-.step:last-child {
-  padding-bottom: 0;
-}
-
-.marker {
-  position: absolute;
-  left: -2rem;
-  top: 0.35rem;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 3px solid var(--lilac);
-  z-index: 1;
-  transition: transform 0.3s var(--ease);
-}
-
-.step:hover .marker {
-  transform: scale(1.35);
-}
-
-.marker.stage {
-  border-color: var(--accent);
-  background: var(--accent);
-  box-shadow: 0 0 0 5px var(--accent-soft);
-  animation: pulse 2.4s ease-out infinite;
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 14px transparent;
-  }
+.step:first-child {
+  padding-top: 0.25rem;
+  border-top: 0;
 }
 
 .date {
-  font-size: 0.85rem;
   font-weight: 700;
-  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .type {
+  font-size: 0.875rem;
+  font-weight: 400;
   color: var(--muted);
-  font-weight: 600;
 }
 
 .step h3 {
-  margin-top: 0.35rem;
-  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-size: 1.2rem;
 }
 
 .org {
   margin-top: 0.2rem;
-  font-weight: 600;
+  color: var(--muted);
+}
+
+.desc {
+  margin-top: 0.75rem;
+  max-width: 40rem;
 }
 
 .site {
   display: inline-block;
-  margin-top: 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.site:hover {
-  text-decoration: underline;
-}
-
-.desc {
   margin-top: 0.6rem;
-  max-width: 36rem;
-  color: var(--muted);
-  font-size: 0.975rem;
+  font-size: 0.925rem;
 }
 
-@media (max-width: 820px) {
-  .layout {
+@media (max-width: 640px) {
+  .step {
     grid-template-columns: 1fr;
-  }
-  .intro {
-    position: static;
   }
 }
 </style>

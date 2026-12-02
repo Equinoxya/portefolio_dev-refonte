@@ -8,8 +8,8 @@ import ContactSection from '../components/Contact.vue'
 
 <template>
   <HeroSection />
-  <ProjectsSection v-appear />
-  <SkillsSection v-appear />
-  <ParcoursSection v-appear />
-  <ContactSection v-appear />
+  <ProjectsSection />
+  <SkillsSection />
+  <ParcoursSection />
+  <ContactSection />
 </template>
