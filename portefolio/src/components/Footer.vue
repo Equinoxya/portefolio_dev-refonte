@@ -3,8 +3,7 @@
     <div class="container inner">
       <p>© {{ annee }} Ophélie Bellissens</p>
       <nav class="social" :aria-label="t.socialLabel">
-        <a href="https://github.com/Equinoxya" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/ophelie-bellissens-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a v-for="r in reseaux" :key="r.nom" :href="r.url" target="_blank" rel="noopener noreferrer">{{ r.nom }}</a>
         <RouterLink :to="page('legal')">{{ t.legal }}</RouterLink>
       </nav>
     </div>
@@ -13,6 +12,7 @@
 
 <script setup>
 import { useLang } from '../i18n.js'
+import { reseaux } from '../data/reseaux.js'
 
 const { t, page } = useLang()
 const annee = new Date().getFullYear()

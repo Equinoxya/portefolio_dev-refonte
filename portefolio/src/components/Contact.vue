@@ -7,13 +7,8 @@
         <h2 id="contact-title" class="section-title">{{ t.contactTitle }}.</h2>
         <p class="section-intro">{{ t.contactLead }}</p>
         <ul class="channels">
-          <li>
-            <a href="https://www.linkedin.com/in/ophelie-bellissens-dev/" target="_blank" rel="noopener noreferrer">
-              <Icon name="linkedin" /> LinkedIn
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/Equinoxya" target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
+          <li v-for="r in reseaux" :key="r.nom">
+            <a :href="r.url" target="_blank" rel="noopener noreferrer"><Icon :name="r.icone" /> {{ r.nom }}</a>
           </li>
           <li>
             <a href="/cv-ophelie-bellissens.pdf" download>
@@ -79,6 +74,7 @@
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import emailjs from '@emailjs/browser'
 import Icon from './Icon.vue'
+import { reseaux } from '../data/reseaux.js'
 import { useLang } from '../i18n.js'
 
 const { t, page } = useLang()

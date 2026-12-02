@@ -15,14 +15,7 @@
           <ul class="tags" :aria-label="t.techLabel">
             <li v-for="tag in p.tags" :key="l(tag)">{{ l(tag) }}</li>
           </ul>
-          <p class="links">
-            <a v-if="p.site" :href="p.site" target="_blank" rel="noopener noreferrer" class="arrow-link">
-              {{ t.site }} <Icon name="arrow" /><span class="sr-only"> {{ l(p.nom) }} ({{ t.newTab }})</span>
-            </a>
-            <a v-if="p.repo" :href="p.repo" target="_blank" rel="noopener noreferrer" class="arrow-link">
-              {{ t.code }} <Icon name="arrow" /><span class="sr-only"> {{ l(p.nom) }} ({{ t.newTab }})</span>
-            </a>
-          </p>
+          <ProjectLinks :projet="p" />
         </li>
       </ul>
 
@@ -33,14 +26,7 @@
           <div class="old-body">
             <h4>{{ l(p.nom) }}</h4>
             <p>{{ l(p.description) }}</p>
-            <p class="old-links">
-              <a v-if="p.site" :href="p.site" target="_blank" rel="noopener noreferrer" class="text-link">
-                {{ t.site }}<span class="sr-only"> {{ l(p.nom) }} ({{ t.newTab }})</span>
-              </a>
-              <a v-if="p.repo" :href="p.repo" target="_blank" rel="noopener noreferrer" class="text-link">
-                {{ t.code }}<span class="sr-only"> {{ l(p.nom) }} ({{ t.newTab }})</span>
-              </a>
-            </p>
+            <ProjectLinks :projet="p" variant="text" />
           </div>
         </li>
       </ul>
@@ -49,7 +35,7 @@
 </template>
 
 <script setup>
-import Icon from './Icon.vue'
+import ProjectLinks from './ProjectLinks.vue'
 import { projetsRecents, projetsAnterieurs } from '../data/projets.js'
 import { useLang } from '../i18n.js'
 
@@ -113,18 +99,6 @@ const teintes = [170, 260, 30, 200, 330, 120]
   color: var(--muted);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  font-size: 0.95rem;
-}
-
-.links svg {
-  width: 1.3rem;
-}
 
 .sub-title {
   margin: clamp(3.5rem, 7vw, 5rem) 0 1.5rem;
@@ -160,13 +134,4 @@ const teintes = [170, 260, 30, 200, 330, 120]
   color: var(--muted);
 }
 
-.old-links {
-  display: flex;
-  gap: 1rem;
-  margin-top: 0.4rem !important;
-}
-
-.old-links a {
-  color: var(--ink);
-}
 </style>

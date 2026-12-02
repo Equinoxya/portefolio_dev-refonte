@@ -16,11 +16,7 @@
       <h1 id="hero-title">{{ t.heroTitle }}</h1>
 
       <p v-for="(para, i) in t.heroProse" :key="i" class="prose">
-        <template v-for="(part, j) in para" :key="j">
-          <template v-if="typeof part === 'string'">{{ part }}</template>
-          <a v-else-if="part.href" :href="part.href" class="kw" download>{{ part.label }}<span class="sr-only">{{ t.cvHint }}</span></a>
-          <RouterLink v-else :to="{ path: page('home'), hash: part.hash }" class="kw">{{ part.label }}</RouterLink>
-        </template>
+        <RichText :parts="para" link-class="kw" />
       </p>
 
       <RouterLink :to="{ path: page('home'), hash: '#projets' }" class="arrow-link more">
@@ -28,11 +24,8 @@
       </RouterLink>
 
       <ul class="social">
-        <li>
-          <a href="https://github.com/Equinoxya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/ophelie-bellissens-dev/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+        <li v-for="r in reseaux" :key="r.nom">
+          <a :href="r.url" target="_blank" rel="noopener noreferrer" :aria-label="r.nom"><Icon :name="r.icone" /></a>
         </li>
       </ul>
     </div>
@@ -41,6 +34,8 @@
 
 <script setup>
 import Icon from './Icon.vue'
+import RichText from './RichText.vue'
+import { reseaux } from '../data/reseaux.js'
 import { useLang } from '../i18n.js'
 
 const { t, page } = useLang()
