@@ -20,7 +20,7 @@ Portfolio de développeuse web et IA, en formation Concepteur Développeur Inté
 - [Vue Router](https://router.vuejs.org/)
 - [Vite](https://vite.dev/)
 - [EmailJS](https://www.emailjs.com/) pour l'envoi des messages
-- Polices auto-hébergées : Baloo 2, Nunito et Pixelify Sans (Fontsource)
+- Polices auto-hébergées : Figtree et DM Serif Display (Fontsource)
 - Version anglaise sur /en (traductions dans `src/i18n.js`)
 - Hébergement : Netlify
 

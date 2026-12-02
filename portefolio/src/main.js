@@ -1,6 +1,5 @@
-import '@fontsource-variable/baloo-2/wght.css'
-import '@fontsource-variable/nunito/wght.css'
-import '@fontsource-variable/pixelify-sans/wght.css'
+import '@fontsource-variable/figtree/wght.css'
+import '@fontsource/dm-serif-display/400.css'
 import './assets/main.css'
 import { createApp } from 'vue'
 import App from './App.vue'

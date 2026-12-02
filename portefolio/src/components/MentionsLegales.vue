@@ -176,7 +176,7 @@ strong {
 }
 
 p a {
-  color: var(--link);
+  color: var(--ink);
 }
 
 .maj {

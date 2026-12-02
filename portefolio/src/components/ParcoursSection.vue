@@ -1,27 +1,23 @@
 <template>
   <section id="parcours" class="section" aria-labelledby="parcours-title">
+    <span class="ghost" aria-hidden="true">{{ t.pathTitle }}</span>
     <div class="container">
       <header class="section-head">
-        <h2 id="parcours-title" class="section-title">{{ t.pathTitle }}</h2>
+        <h2 id="parcours-title" class="section-title">{{ t.pathTitle }}.</h2>
         <p class="section-intro">{{ t.pathIntro }}</p>
       </header>
 
-      <!-- Journal de quêtes : l'état (terminée, en cours) est une vraie information -->
-      <ol class="log">
-        <li v-for="e in etapes" :key="l(e.titre)" class="quest block" :class="{ active: !e.fini }">
-          <span class="check" aria-hidden="true"><Icon v-if="e.fini" name="check" /></span>
-          <div>
-            <p class="top">
-              <span class="state pixel">{{ e.fini ? t.done : t.inProgress }}</span>
-              <span class="date">{{ l(e.date) }}, {{ e.type === 'stage' ? t.internship : t.training }}</span>
-            </p>
-            <h3>{{ l(e.titre) }}</h3>
-            <p class="org">{{ l(e.org) }}</p>
-            <p class="desc">{{ l(e.description) }}</p>
-            <a v-if="e.lien" :href="e.lien" class="text-link site" target="_blank" rel="noopener noreferrer">
-              {{ t.site }}<span class="sr-only"> ({{ t.newTab }})</span>
-            </a>
+      <ol class="timeline">
+        <li v-for="e in etapes" :key="l(e.titre)" :class="{ current: !e.fini }">
+          <div class="tl-head">
+            <h3>{{ l(e.titre) }} <small>{{ l(e.org) }}</small></h3>
+            <p class="date">{{ l(e.date) }}</p>
           </div>
+          <p class="type">{{ e.type === 'stage' ? t.internship : t.training }}<template v-if="!e.fini">, {{ t.inProgress.toLowerCase() }}</template></p>
+          <p class="tl-body">{{ l(e.description) }}</p>
+          <a v-if="e.lien" :href="e.lien" class="text-link site" target="_blank" rel="noopener noreferrer">
+            {{ t.site }}<span class="sr-only"> ({{ t.newTab }})</span>
+          </a>
         </li>
       </ol>
     </div>
@@ -29,7 +25,6 @@
 </template>
 
 <script setup>
-import Icon from './Icon.vue'
 import { useLang } from '../i18n.js'
 
 const { t, l } = useLang()
@@ -76,85 +71,28 @@ const etapes = [
 </script>
 
 <style scoped>
-.log {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 52rem;
-}
-
-.quest {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1.25rem 1.4rem 1.4rem 1.1rem;
-}
-
-.check {
-  display: grid;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border: var(--border);
-  border-radius: 8px;
-  background: var(--mint);
-  color: #2a1848;
-}
-
-.check svg {
-  width: 1.15rem;
-  height: 1.15rem;
-  stroke-width: 3;
-}
-
-.active .check {
-  background: var(--card);
-  background-image: repeating-linear-gradient(-45deg, var(--sun) 0 5px, transparent 5px 10px);
-}
-
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.75rem;
-}
-
-.state {
-  padding: 0 0.5rem;
-  border: 2px solid var(--line);
-  border-radius: 6px;
-  background: var(--mint);
-  color: #2a1848;
-  font-size: 0.85rem;
-}
-
-.active .state {
-  background: var(--sun);
-}
-
 .date {
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.type {
+  margin-top: 0.1rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
-h3 {
-  margin-top: 0.5rem;
-  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
-}
-
-.org {
-  margin-top: 0.15rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.desc {
-  margin-top: 0.6rem;
-  font-size: 0.975rem;
+/* Étape en cours : rond plein, pour la repérer d'un coup d'œil */
+.current::before {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
 }
 
 .site {
   display: inline-block;
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.925rem;
 }
 </style>

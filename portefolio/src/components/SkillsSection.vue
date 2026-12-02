@@ -1,16 +1,19 @@
 <template>
   <section id="competences" class="section" aria-labelledby="competences-title">
+    <span class="ghost" aria-hidden="true">{{ t.skillsTitle }}</span>
     <div class="container">
       <header class="section-head">
-        <h2 id="competences-title" class="section-title">{{ t.skillsTitle }}</h2>
+        <h2 id="competences-title" class="section-title">{{ t.skillsTitle }}.</h2>
         <p class="section-intro">{{ t.skillsIntro }}</p>
       </header>
 
-      <ul class="groups">
-        <li v-for="g in groupes" :key="l(g.titre)" class="group block" :style="{ '--c': `var(--${g.couleur})` }">
-          <h3><span class="dot" aria-hidden="true"></span>{{ l(g.titre) }}</h3>
-          <p>{{ l(g.texte) }}</p>
-          <ul class="slots" :aria-label="t.techLabel">
+      <ul class="timeline">
+        <li v-for="g in groupes" :key="l(g.titre)">
+          <div class="tl-head">
+            <h3>{{ l(g.titre) }}</h3>
+          </div>
+          <p class="tl-body">{{ l(g.texte) }}</p>
+          <ul class="tools" :aria-label="t.techLabel">
             <li v-for="s in g.outils" :key="s">{{ s }}</li>
           </ul>
         </li>
@@ -56,54 +59,12 @@ const groupes = [
 </script>
 
 <style scoped>
-.groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 1.5rem;
-}
-
-.group {
-  padding: 1.25rem 1.25rem 1.4rem;
-  border-top: 10px solid var(--c);
-}
-
-h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.35rem;
-}
-
-.dot {
-  flex-shrink: 0;
-  width: 0.9rem;
-  height: 0.9rem;
-  border: 2px solid var(--line);
-  border-radius: 4px;
-  background: var(--c);
-  transform: rotate(45deg);
-}
-
-.group > p {
-  margin-top: 0.4rem;
-  font-size: 0.925rem;
-  color: var(--muted);
-}
-
-/* Les outils rangés comme des cases d'inventaire */
-.slots {
+.tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1rem;
-}
-
-.slots li {
-  padding: 0.2rem 0.6rem;
-  border: 2px solid var(--line);
-  border-radius: 8px;
-  background: var(--soft);
-  font-size: 0.85rem;
-  font-weight: 700;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 </style>

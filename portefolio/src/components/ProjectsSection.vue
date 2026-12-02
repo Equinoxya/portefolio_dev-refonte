@@ -1,37 +1,34 @@
 <template>
   <section id="projets" class="section" aria-labelledby="projets-title">
+    <span class="ghost" aria-hidden="true">{{ t.projectsTitle }}</span>
     <div class="container">
       <header class="section-head">
-        <h2 id="projets-title" class="section-title">{{ t.projectsTitle }}</h2>
+        <h2 id="projets-title" class="section-title">{{ t.projectsTitle }}.</h2>
         <p class="section-intro">{{ t.projectsIntro }}</p>
       </header>
 
       <ul class="grid">
-        <li v-for="(p, i) in projetsRecents" :key="l(p.nom)" class="card block" :style="{ '--c': `var(--${couleurs[i % couleurs.length]})` }">
-          <div class="cover">
-            <p class="ctx pixel">{{ l(p.contexte) }}</p>
-            <h3>{{ l(p.nom) }}</h3>
-          </div>
-          <div class="body">
-            <p>{{ l(p.description) }}</p>
-            <ul class="tags" :aria-label="t.techLabel">
-              <li v-for="tag in p.tags" :key="l(tag)">{{ l(tag) }}</li>
-            </ul>
-            <p class="links">
-              <a v-if="p.site" :href="p.site" target="_blank" rel="noopener noreferrer" class="mini">
-                {{ t.site }} <Icon name="external" /><span class="sr-only"> {{ l(p.nom) }} ({{ t.newTab }})</span>
-              </a>
-              <a v-if="p.repo" :href="p.repo" target="_blank" rel="noopener noreferrer" class="mini">
-                <Icon name="github" /> {{ t.code }}<span class="sr-only"> {{ l(p.nom) }} ({{ t.newTab }})</span>
-              </a>
-            </p>
-          </div>
+        <li v-for="(p, i) in projetsRecents" :key="l(p.nom)" class="card" :style="{ '--h': teintes[i % teintes.length] }">
+          <p class="ctx">{{ l(p.contexte) }}</p>
+          <h3>{{ l(p.nom) }}</h3>
+          <p class="desc">{{ l(p.description) }}</p>
+          <ul class="tags" :aria-label="t.techLabel">
+            <li v-for="tag in p.tags" :key="l(tag)">{{ l(tag) }}</li>
+          </ul>
+          <p class="links">
+            <a v-if="p.site" :href="p.site" target="_blank" rel="noopener noreferrer" class="arrow-link">
+              {{ t.site }} <Icon name="arrow" /><span class="sr-only"> {{ l(p.nom) }} ({{ t.newTab }})</span>
+            </a>
+            <a v-if="p.repo" :href="p.repo" target="_blank" rel="noopener noreferrer" class="arrow-link">
+              {{ t.code }} <Icon name="arrow" /><span class="sr-only"> {{ l(p.nom) }} ({{ t.newTab }})</span>
+            </a>
+          </p>
         </li>
       </ul>
 
       <h3 class="sub-title">{{ t.olderTitle }}</h3>
       <ul class="archive">
-        <li v-for="p in projetsAnterieurs" :key="l(p.nom)" class="old block">
+        <li v-for="p in projetsAnterieurs" :key="l(p.nom)" class="old">
           <img :src="p.image" :alt="`${t.previewOf} ${l(p.nom)}`" width="800" height="450" loading="lazy" decoding="async" />
           <div class="old-body">
             <h4>{{ l(p.nom) }}</h4>
@@ -57,62 +54,49 @@ import { projetsRecents, projetsAnterieurs } from '../data/projets.js'
 import { useLang } from '../i18n.js'
 
 const { t, l } = useLang()
-// Une couleur par carte, dans un ordre fixe pour que deux voisines ne se ressemblent pas
-const couleurs = ['sky', 'sun', 'mint', 'grape', 'berry', 'tangerine']
+// Teinte du halo de chaque carte : discrète, elle aide juste à distinguer les voisines
+const teintes = [170, 260, 30, 200, 330, 120]
 </script>
 
 <style scoped>
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 1.25rem;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: 0.75rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(90% 70% at 100% 0%, hsl(var(--h) 70% 60% / 0.12), transparent 70%),
+    var(--surface);
+  transition: border-color 0.25s;
 }
 
-.cover {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  min-height: 9.5rem;
-  padding: 1rem 1.2rem 1.1rem;
-  border-bottom: var(--border);
-  background-color: var(--c);
-  /* Motif de points pour donner du grain à l'aplat */
-  background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px);
-  background-size: 14px 14px;
-  color: #2a1848;
+.card:hover {
+  border-color: color-mix(in srgb, var(--ink) 40%, var(--line));
 }
 
 .ctx {
-  align-self: flex-start;
-  padding: 0.1rem 0.55rem;
-  border: 2px solid #2a1848;
-  border-radius: 6px;
-  background: #fff;
   font-size: 0.85rem;
+  color: var(--muted);
 }
 
-.cover h3 {
-  font-size: 1.75rem;
-  font-weight: 700;
+.card h3 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.1rem 1.2rem 1.25rem;
-}
-
-.body > p:first-child {
+.desc {
+  color: var(--muted);
   font-size: 0.975rem;
+  line-height: 1.7;
 }
 
 .tags {
@@ -122,92 +106,67 @@ const couleurs = ['sky', 'sun', 'mint', 'grape', 'berry', 'tangerine']
 }
 
 .tags li {
-  padding: 0.05rem 0.55rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--soft);
   font-size: 0.8rem;
-  font-weight: 700;
+  color: var(--muted);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem 1.75rem;
   margin-top: auto;
-  padding-top: 0.25rem;
+  padding-top: 0.75rem;
+  font-size: 0.95rem;
 }
 
-.mini {
-  --lift: 3px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  box-shadow: var(--lift) var(--lift) 0 var(--shadow-c);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.92rem;
-  text-decoration: none;
-  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
-}
-
-.mini:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--shadow-c);
-}
-
-.mini:active {
-  transform: translate(3px, 3px);
-  box-shadow: none;
-}
-
-.mini svg {
-  width: 1rem;
-  height: 1rem;
+.links svg {
+  width: 1.3rem;
 }
 
 .sub-title {
-  margin: clamp(3rem, 6vw, 4.5rem) 0 1.25rem;
-  font-size: 1.5rem;
+  margin: clamp(3.5rem, 7vw, 5rem) 0 1.5rem;
+  font-size: 1.35rem;
 }
 
 .archive {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
   gap: 1.25rem;
-}
-
-.old {
-  --lift: 4px;
-  overflow: hidden;
 }
 
 .old img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-bottom: var(--border);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
 
 .old-body {
-  padding: 0.75rem 0.9rem 0.9rem;
+  padding-top: 0.7rem;
 }
 
 .old h4 {
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .old p {
-  margin-top: 0.2rem;
-  font-size: 0.9rem;
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
   color: var(--muted);
 }
 
 .old-links {
   display: flex;
   gap: 1rem;
+  margin-top: 0.4rem !important;
+}
+
+.old-links a {
+  color: var(--ink);
 }
 </style>

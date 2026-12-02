@@ -1,9 +1,10 @@
 <template>
   <section id="contact" class="section" aria-labelledby="contact-title">
+    <span class="ghost" aria-hidden="true">{{ t.contactTitle }}</span>
     <div class="container">
-      <div class="panel block">
+      <div class="panel">
       <header class="intro">
-        <h2 id="contact-title" class="section-title">{{ t.contactTitle }}</h2>
+        <h2 id="contact-title" class="section-title">{{ t.contactTitle }}.</h2>
         <p class="section-intro">{{ t.contactLead }}</p>
         <ul class="channels">
           <li>
@@ -173,55 +174,29 @@ async function envoyer() {
 
 <style scoped>
 .panel {
-  --lift: 8px;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  overflow: hidden;
-}
-
-.intro {
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  border-right: var(--border);
-  background-color: var(--sun);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px);
-  background-size: 14px 14px;
-  color: #2a1848;
-}
-
-.intro .section-intro {
-  color: #2a1848;
-}
-
-.form {
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-}
-
-@media (max-width: 820px) {
-  .panel {
-    grid-template-columns: 1fr;
-  }
-  .intro {
-    border-right: 0;
-    border-bottom: var(--border);
-  }
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 6vw, 4.5rem);
 }
 
 .channels {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin-top: 1.75rem;
 }
 
 .channels a {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  font-weight: 600;
+  gap: 0.6rem;
+  font-weight: 500;
   text-decoration: none;
+  color: var(--muted);
+  transition: color 0.2s;
 }
 
 .channels a:hover {
-  text-decoration: underline;
+  color: var(--ink);
 }
 
 .channels svg {
@@ -232,44 +207,52 @@ async function envoyer() {
 
 .form {
   display: grid;
-  gap: 0.25rem;
-  }
+  gap: 0.5rem;
+}
 
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 1rem;
+  gap: 0 1.5rem;
 }
 
 .field {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.2rem;
 }
 
 label {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
+/* Champs soulignés seulement : la page reste aérée */
 input,
 textarea {
   width: 100%;
-  padding: 0.75rem 0.9rem;
-  border: var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  transition: box-shadow 0.15s;
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  transition: border-color 0.2s;
 }
 
 textarea {
   resize: vertical;
-  min-height: 9rem;
+  min-height: 7.5rem;
+}
+
+input:hover,
+textarea:hover {
+  border-color: var(--muted);
 }
 
 input:focus,
 textarea:focus {
   outline: none;
-  box-shadow: 4px 4px 0 var(--grape);
+  border-color: var(--accent);
+  box-shadow: 0 1px 0 var(--accent);
 }
 
 input[aria-invalid='true'],
@@ -280,23 +263,21 @@ textarea[aria-invalid='true'] {
 .err {
   min-height: 1.2rem;
   font-size: 0.825rem;
-  font-weight: 600;
   color: var(--danger);
 }
 
 .resume {
   margin-bottom: 1rem;
   padding: 1rem 1.25rem;
-  border-left: 3px solid var(--danger);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: color-mix(in srgb, var(--danger) 8%, var(--card));
+  border: 1px solid var(--danger);
+  border-radius: 10px;
 }
 
 .resume-titre {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--danger);
 }
 
@@ -316,7 +297,6 @@ textarea[aria-invalid='true'] {
 
 .resume a {
   font-size: 0.925rem;
-  font-weight: 600;
   text-underline-offset: 2px;
 }
 
@@ -327,7 +307,7 @@ textarea[aria-invalid='true'] {
 
 .btn {
   justify-self: start;
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
 }
 
 .btn:disabled {
@@ -337,7 +317,6 @@ textarea[aria-invalid='true'] {
 
 .status {
   min-height: 1.4rem;
-  font-weight: 600;
   font-size: 0.925rem;
 }
 
@@ -352,6 +331,12 @@ textarea[aria-invalid='true'] {
 .rgpd {
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+@media (max-width: 820px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 560px) {

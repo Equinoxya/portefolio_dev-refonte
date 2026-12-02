@@ -37,9 +37,27 @@ const dict = {
     menuClose: 'Fermer le menu',
     switchLang: 'Read in English',
 
-    heroRole: 'Je crée des applications web, et je leur apprends deux ou trois choses avec l\'IA.',
-    heroBio:
-      "Je conçois des applications web et j'y intègre de l'IA quand elle sert vraiment : modèles de machine learning, LLM exécutés en local, interfaces soignées. Illustratrice à côté, j'accorde autant d'attention au rendu qu'au code.",
+    heroTitle: 'Je suis Ophélie Bellissens',
+    // Bio rédigée comme un texte : les mots en gras sont les liens vers les sections
+    heroProse: [
+      [
+        "Conceptrice développeuse en intégration d'IA, entre Thionville et Metz. Je construis des applications web et j'y ajoute de l'IA quand elle sert vraiment : modèles de machine learning, LLM qui tournent en local, interfaces soignées. Vous trouverez mes ",
+        { label: 'projets', hash: '#projets' },
+        ', mes ',
+        { label: 'compétences', hash: '#competences' },
+        ' et mon ',
+        { label: 'parcours', hash: '#parcours' },
+        ' plus bas.',
+      ],
+      [
+        "Illustratrice à côté, j'accorde autant d'attention au rendu qu'au code. Un stage, une alternance ou un projet en tête ? ",
+        { label: 'Écrivez-moi', hash: '#contact' },
+        ', ou téléchargez mon ',
+        { label: 'CV', href: '/cv-ophelie-bellissens.pdf' },
+        '.',
+      ],
+    ],
+    seeMore: 'Voir mes projets',
     seeProjects: 'Voir les projets',
     contactMe: 'Me contacter',
     cv: 'CV',
@@ -62,7 +80,7 @@ const dict = {
     code: 'Code source',
     newTab: 'nouvel onglet',
     techLabel: 'Technologies',
-    olderTitle: 'Premiers niveaux : projets de formation, 2022 à 2023',
+    olderTitle: 'Projets de formation, 2022 à 2023',
     previewOf: 'Aperçu du projet',
 
     skillsTitle: 'Compétences',
@@ -107,9 +125,26 @@ const dict = {
     menuClose: 'Close menu',
     switchLang: 'Lire en français',
 
-    heroRole: 'I build web apps, and teach them a thing or two with AI.',
-    heroBio:
-      'I build web applications and add AI where it actually helps: machine learning models, LLMs running locally, carefully made interfaces. I also illustrate, so I care as much about how things look as about the code.',
+    heroTitle: "I'm Ophélie Bellissens",
+    heroProse: [
+      [
+        'AI application designer and developer, based between Thionville and Metz, France. I build web apps and add AI where it actually helps: machine learning models, LLMs running locally, carefully made interfaces. You will find my ',
+        { label: 'projects', hash: '#projets' },
+        ', ',
+        { label: 'skills', hash: '#competences' },
+        ' and ',
+        { label: 'background', hash: '#parcours' },
+        ' below.',
+      ],
+      [
+        'I also illustrate, so I care as much about how things look as about the code. An internship, a work-study position or a project in mind? ',
+        { label: 'Write to me', hash: '#contact' },
+        ', or download my ',
+        { label: 'résumé', href: '/cv-ophelie-bellissens.pdf' },
+        ' (in French).',
+      ],
+    ],
+    seeMore: 'See my projects',
     seeProjects: 'See my projects',
     contactMe: 'Get in touch',
     cv: 'Résumé',
@@ -132,7 +167,7 @@ const dict = {
     code: 'Source code',
     newTab: 'new tab',
     techLabel: 'Technologies',
-    olderTitle: 'Early levels: training projects, 2022 to 2023',
+    olderTitle: 'Training projects, 2022 to 2023',
     previewOf: 'Preview of',
 
     skillsTitle: 'Skills',

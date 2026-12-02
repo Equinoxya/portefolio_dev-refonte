@@ -1,58 +1,56 @@
 /* ---------- Design tokens ----------
-   Ambiance jeu vidéo : fond lilas, encre violette, objets épais aux contours
-   marqués et ombres franches, une couleur vive par élément. */
+   Nuit bleutée, texte clair et fin, halos colorés à peine visibles.
+   Le contraste vient de la typographie, pas des couleurs. */
 :root {
-  --bg: #f4eeff;
-  --card: #ffffff;
-  --ink: #2a1848;
-  --muted: #5e4f7a;
-  --line: #2a1848;
-  --soft: #e6dcfb;
-  --shadow-c: #2a1848;
-
-  --grape: #7c4dff;
+  --bg: #060b14;
+  --surface: #0c1422;
+  --surface-2: #111b2d;
+  --ink: #e9edf3;
+  --muted: #98a3b5;
+  --faint: #1a2436;
+  --line: #243047;
+  --accent: #b9a4ff;
+  --accent-2: #5fd4c0;
+  --ghost: rgba(255, 255, 255, 0.035);
+  --grid: rgba(255, 255, 255, 0.028);
+  --glow-a: rgba(95, 212, 192, 0.1);
+  --glow-b: rgba(185, 164, 255, 0.1);
+  --danger: #ff9a9a;
+  --success: #7fe0b5;
+  --blend: screen;
   --berry: #e8457c;
-  --tangerine: #ff8a3d;
-  --sun: #ffc83d;
-  --mint: #2ec4a6;
-  --sky: #4d8dff;
+  --grape: #8a63ff;
 
-  --link: #5b2fe0;
-  --on-color: #2a1848;
-  --danger: #c0262d;
+  --font: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+
+  --radius: 14px;
+  --nav-h: 5rem;
+  --container: 1000px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f5f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f5;
+  --ink: #111827;
+  --muted: #566074;
+  --faint: #e4e7ee;
+  --line: #d5dae4;
+  --accent: #5b3fd6;
+  --accent-2: #127a69;
+  --ghost: rgba(17, 24, 39, 0.03);
+  --grid: rgba(17, 24, 39, 0.04);
+  --glow-a: rgba(95, 212, 192, 0.16);
+  --glow-b: rgba(185, 164, 255, 0.2);
+  --danger: #b3261e;
   --success: #17703f;
   --blend: multiply;
 
-  --font-display: 'Baloo 2 Variable', 'Nunito Variable', system-ui, sans-serif;
-  --font-body: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-pixel: 'Pixelify Sans Variable', var(--font-body);
-
-  --border: 2.5px solid var(--line);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --lift: 5px;
-  --nav-h: 4.5rem;
-  --container: 1140px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
   color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  --bg: #1b1233;
-  --card: #2b1f4d;
-  --ink: #f3edff;
-  --muted: #c3b6e3;
-  --line: #0c0619;
-  --soft: #362a5c;
-  --shadow-c: #0c0619;
-
-  --link: #c2adff;
-  --danger: #ff9ea2;
-  --success: #86e0ae;
-  --blend: screen;
-
-  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -73,15 +71,19 @@ html {
 body {
   min-height: 100vh;
   background-color: var(--bg);
-  /* Quadrillage léger façon carte de jeu */
+  /* Deux halos fixes et une grille fine : de la profondeur sans rien qui bouge */
   background-image:
-    linear-gradient(color-mix(in srgb, var(--grape) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--grape) 7%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(60vmax 50vmax at 0% 0%, var(--glow-a), transparent 60%),
+    radial-gradient(60vmax 50vmax at 100% 70%, var(--glow-b), transparent 60%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, 120px 120px, 120px 120px;
+  background-attachment: fixed;
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  font-weight: 400;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -89,9 +91,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1.15;
 }
 
 img {
@@ -116,14 +117,14 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--link);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--sun);
-  color: #2a1848;
+  background: var(--accent);
+  color: var(--bg);
 }
 
 /* ---------- Layout ---------- */
@@ -133,100 +134,164 @@ textarea {
 }
 
 .section {
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  position: relative;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+/* Grand mot fantôme en serif derrière chaque section */
+.ghost {
+  position: absolute;
+  z-index: -1;
+  top: clamp(1rem, 4vw, 3rem);
+  left: -0.05em;
+  font-family: var(--font-serif);
+  font-size: clamp(6rem, 20vw, 15rem);
+  line-height: 1;
+  color: var(--ghost);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  max-width: 100vw;
 }
 
 .section-head {
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  margin-bottom: clamp(2rem, 5vw, 3rem);
 }
 
 .section-title {
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
-  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .section-intro {
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
   max-width: 38rem;
   color: var(--muted);
 }
 
-/* ---------- Objet « bloc » : contour épais + ombre franche ---------- */
-.block {
-  background: var(--card);
-  border: var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--lift) var(--lift) 0 var(--shadow-c);
+/* ---------- Frise : rond + trait vertical ---------- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
 }
 
-/* Les éléments cliquables s'enfoncent quand on les survole, puis quand on clique */
-.pressable {
-  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0.9rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: var(--line);
 }
 
-.pressable:hover {
-  transform: translate(2px, 2px);
-  box-shadow: calc(var(--lift) - 2px) calc(var(--lift) - 2px) 0 var(--shadow-c);
+.timeline > li {
+  position: relative;
+  padding-left: 2rem;
 }
 
-.pressable:active {
-  transform: translate(var(--lift), var(--lift));
-  box-shadow: 0 0 0 var(--shadow-c);
+.timeline > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
 }
 
-/* Petite étiquette pixel : réservée aux infos de type « état » */
-.pixel {
-  font-family: var(--font-pixel);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
 }
 
+.tl-head h3 {
+  font-size: 1.2rem;
+}
+
+.tl-head small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.tl-body {
+  margin-top: 0.5rem;
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: 0.975rem;
+}
+
+/* ---------- Liens ---------- */
 .text-link {
-  color: var(--link);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
 }
 
 .text-link:hover {
-  text-decoration-style: wavy;
+  color: var(--accent);
+}
+
+/* Lien suivi d'une flèche qui s'allonge au survol */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.arrow-link svg {
+  width: 1.6rem;
+  height: 1rem;
+  transition: transform 0.3s var(--ease);
+}
+
+.arrow-link:hover svg {
+  transform: translateX(6px);
 }
 
 /* ---------- Boutons ---------- */
 .btn {
-  --lift: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 3rem;
-  padding: 0.7rem 1.3rem;
-  border: var(--border);
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--card);
-  box-shadow: var(--lift) var(--lift) 0 var(--shadow-c);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
+  background: transparent;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--shadow-c);
-}
-
-.btn:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--shadow-c);
+  border-color: var(--ink);
 }
 
 .btn-primary {
-  background: var(--sun);
-  color: #2a1848;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .btn svg {

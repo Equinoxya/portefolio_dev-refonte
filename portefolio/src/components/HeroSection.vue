@@ -1,66 +1,40 @@
 <template>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container grid">
-      <div class="text">
-        <!-- Le relief est un second calque décalé, ignoré par les lecteurs d'écran -->
-        <h1 id="hero-title" class="name">
-          <span class="relief" aria-hidden="true">Ophélie<br />Bellissens</span>
-          <span class="face">Ophélie<br />Bellissens</span>
-        </h1>
-        <p class="role">{{ t.heroRole }}</p>
-        <p class="bio">{{ t.heroBio }}</p>
+    <span class="ghost mono" aria-hidden="true">OB.</span>
+    <div class="container inner">
+      <img
+        class="portrait"
+        src="/images/ophelie-480.webp"
+        srcset="/images/ophelie-480.webp 480w, /images/ophelie-960.webp 960w"
+        sizes="96px"
+        width="480"
+        height="600"
+        :alt="t.portraitAlt"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <h1 id="hero-title">{{ t.heroTitle }}</h1>
 
-        <div class="cta">
-          <RouterLink :to="{ path: page('home'), hash: '#projets' }" class="btn btn-primary">{{ t.seeProjects }}</RouterLink>
-          <RouterLink :to="{ path: page('home'), hash: '#contact' }" class="btn">{{ t.contactMe }}</RouterLink>
-          <a class="btn" href="/cv-ophelie-bellissens.pdf" download>
-            <Icon name="download" /> {{ t.cv }}<span class="sr-only">{{ t.cvHint }}</span>
-          </a>
-        </div>
+      <p v-for="(para, i) in t.heroProse" :key="i" class="prose">
+        <template v-for="(part, j) in para" :key="j">
+          <template v-if="typeof part === 'string'">{{ part }}</template>
+          <a v-else-if="part.href" :href="part.href" class="kw" download>{{ part.label }}<span class="sr-only">{{ t.cvHint }}</span></a>
+          <RouterLink v-else :to="{ path: page('home'), hash: part.hash }" class="kw">{{ part.label }}</RouterLink>
+        </template>
+      </p>
 
-        <ul class="meta">
-          <li><a href="https://github.com/Equinoxya" target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/ophelie-bellissens-dev/" target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a></li>
-        </ul>
-      </div>
+      <RouterLink :to="{ path: page('home'), hash: '#projets' }" class="arrow-link more">
+        {{ t.seeMore }} <Icon name="arrow" />
+      </RouterLink>
 
-      <!-- Fiche de personnage : un résumé du profil, présenté comme un écran de jeu -->
-      <aside class="card block" :aria-label="t.player">
-        <p class="card-top pixel" aria-hidden="true">{{ t.player }}</p>
-        <img
-          class="portrait"
-          src="/images/ophelie-480.webp"
-          srcset="/images/ophelie-480.webp 480w, /images/ophelie-960.webp 960w"
-          sizes="(max-width: 820px) 80vw, 360px"
-          width="480"
-          height="600"
-          :alt="t.portraitAlt"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <dl class="stats">
-          <div>
-            <dt>{{ t.cardClass }}</dt>
-            <dd>{{ t.cardClassValue }}</dd>
-          </div>
-          <div>
-            <dt>{{ t.cardZone }}</dt>
-            <dd>{{ t.location }}</dd>
-          </div>
-          <div>
-            <dt>{{ t.cardQuest }}</dt>
-            <dd>{{ t.cardQuestValue }}</dd>
-          </div>
-          <div>
-            <dt>{{ t.cardGear }}</dt>
-            <dd>
-              <ul class="gear">
-                <li v-for="g in equipement" :key="g">{{ g }}</li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
-      </aside>
+      <ul class="social">
+        <li>
+          <a href="https://github.com/Equinoxya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/ophelie-bellissens-dev/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
@@ -70,171 +44,97 @@ import Icon from './Icon.vue'
 import { useLang } from '../i18n.js'
 
 const { t, page } = useLang()
-const equipement = ['Python', 'Vue.js', 'Django', 'Ollama', 'TensorFlow']
 </script>
 
 <style scoped>
 .hero {
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-  gap: clamp(2.5rem, 6vw, 5rem);
-  align-items: center;
-}
-
-.name {
-  display: grid;
-  font-size: clamp(3.4rem, 9vw, 6.6rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  color: var(--grape);
-}
-
-.relief,
-.face {
-  grid-area: 1 / 1;
-}
-
-.face {
   position: relative;
-}
-
-/* Ombre en relief, comme un logo d'écran titre */
-.relief {
-  color: var(--shadow-c);
-  transform: translate(4px, 4px);
-}
-
-.role {
-  margin-top: 1.5rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.25;
-  max-width: 30rem;
-}
-
-.bio {
-  margin-top: 1rem;
-  max-width: 36rem;
-  color: var(--muted);
-}
-
-.cta {
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100svh - var(--nav-h));
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 1.75rem;
-}
-
-.meta {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 1.75rem;
-  font-weight: 700;
-}
-
-.meta a {
-  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  text-decoration: none;
+  padding-block: 3rem 5rem;
 }
 
-.meta a:hover {
-  color: var(--link);
-  text-decoration: underline;
+.mono {
+  top: auto;
+  bottom: -0.15em;
+  font-size: clamp(10rem, 30vw, 22rem);
 }
 
-.meta svg {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-/* ---------- Fiche de personnage ---------- */
-.card {
-  --lift: 8px;
-  padding: 0.85rem 0.85rem 1.1rem;
-  transform: rotate(2deg);
-  animation: entree 0.7s var(--ease) 0.1s both;
-}
-
-/* Unique animation automatique : la fiche arrive en se posant */
-@keyframes entree {
-  from {
-    opacity: 0;
-    transform: translateY(24px) rotate(-4deg);
-  }
-}
-
-.card-top {
-  margin: -0.85rem -0.85rem 0.85rem;
-  padding: 0.45rem 0.9rem;
-  border-bottom: var(--border);
-  border-radius: calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0;
-  background: var(--berry);
-  color: #fff;
-  font-size: 1rem;
+.inner {
+  max-width: 50rem;
 }
 
 .portrait {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
+  width: 4.5rem;
+  height: 4.5rem;
   object-fit: cover;
-  object-position: 50% 30%;
-  border: var(--border);
-  border-radius: var(--radius-sm);
+  object-position: 50% 25%;
+  border-radius: 50%;
+  border: 1px solid var(--line);
 }
 
-.stats {
-  display: grid;
-  gap: 0.55rem;
-  margin-top: 0.9rem;
-  font-size: 0.95rem;
+h1 {
+  margin-top: 1.75rem;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.25;
 }
 
-.stats > div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 0.75rem;
-}
-
-dt {
-  font-weight: 800;
+.prose {
+  margin-top: 1.5rem;
+  max-width: 46rem;
   color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 2;
 }
 
-dd {
+/* Mots-clés liens, à la façon d'un sommaire glissé dans le texte */
+.kw {
+  color: var(--ink);
   font-weight: 700;
-  line-height: 1.35;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s var(--ease), color 0.2s;
 }
 
-.gear {
+.kw:hover {
+  color: var(--accent);
+  background-size: 100% 1px;
+}
+
+.more {
+  margin-top: 2.5rem;
+}
+
+.social {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  margin-left: -0.7rem;
 }
 
-.gear li {
-  padding: 0 0.5rem;
-  border: 2px solid var(--line);
-  border-radius: 6px;
-  background: var(--soft);
-  font-size: 0.82rem;
+.social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--muted);
+  transition: color 0.2s;
 }
 
-@media (max-width: 820px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  .card {
-    justify-self: center;
-    width: min(100%, 360px);
-  }
+.social a:hover {
+  color: var(--ink);
+}
+
+.social svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 </style>

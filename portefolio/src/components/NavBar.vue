@@ -144,25 +144,18 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--bg);
-  border-bottom: 2.5px solid transparent;
-  transition: border-color 0.2s;
+  transition: background-color 0.3s;
 }
 
 .nav.scrolled {
-  border-color: var(--line);
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   height: var(--nav-h);
 }
@@ -170,9 +163,14 @@ onBeforeUnmount(() => {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
+  margin-right: auto;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.brand-name {
+  display: none;
 }
 
 .links {
@@ -181,32 +179,23 @@ onBeforeUnmount(() => {
 }
 
 .links a {
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.8rem;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 0.975rem;
+  font-size: 0.95rem;
   color: var(--muted);
-  transition: color 0.15s;
+  transition: color 0.2s;
 }
 
-.links a:hover {
-  color: var(--ink);
-}
-
-/* Section en cours : soulignée à l'encre bleue, comme un repère au crayon */
+.links a:hover,
 .links a.active {
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--berry);
-  text-decoration-style: wavy;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.45em;
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
+  margin-left: 1rem;
 }
 
 .lang,
@@ -216,29 +205,29 @@ onBeforeUnmount(() => {
   /* 44px : cible tactile recommandée sur iOS et Android */
   min-width: 2.75rem;
   height: 2.75rem;
-  border-radius: var(--radius-sm);
-  border: 2px solid transparent;
+  border: 0;
+  border-radius: 50%;
   background: none;
+  color: var(--muted);
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition: color 0.2s;
 }
 
 .lang {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
 }
 
 .lang:hover,
 .icon-btn:hover {
-  border-color: var(--line);
-  background: var(--card);
+  color: var(--ink);
 }
 
 .icon-btn svg {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .burger {
@@ -246,11 +235,11 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 820px) {
-  .brand-name {
-    display: none;
-  }
   .burger {
     display: grid;
+  }
+  .actions {
+    margin-left: 0;
   }
   .links {
     position: absolute;
@@ -258,9 +247,9 @@ onBeforeUnmount(() => {
     left: 0;
     right: 0;
     flex-direction: column;
-    padding: 0.5rem 1.25rem 1rem;
+    padding: 0.5rem 1.25rem 1.25rem;
     background: var(--bg);
-    border-bottom: var(--border);
+    border-bottom: 1px solid var(--line);
     display: none;
   }
   .links.open {
@@ -268,7 +257,7 @@ onBeforeUnmount(() => {
   }
   .links a {
     padding: 0.8rem 0;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     color: var(--ink);
   }
 }

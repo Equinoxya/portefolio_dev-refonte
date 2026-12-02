@@ -20,8 +20,7 @@ const annee = new Date().getFullYear()
 
 <style scoped>
 .footer {
-  border-top: var(--border);
-  background: var(--card);
+  border-top: 1px solid var(--line);
   padding-block: 2rem;
   font-size: 0.9rem;
   color: var(--muted);
