@@ -1,70 +1,56 @@
-/* ---------- Design tokens ---------- */
+/* ---------- Design tokens ----------
+   Nuit bleutée, texte clair et fin, halos colorés à peine visibles.
+   Le contraste vient de la typographie, pas des couleurs. */
 :root {
-  --bg: #f7f2ea;
-  --surface: #fffdf9;
-  --ink: #1f1a17;
-  --muted: #655c54;
-  --line: #e4d9cc;
-  --accent: #b0502a;
-  --accent-ink: #ffffff;
-  --accent-soft: #f4e2d5;
-  --lilac: #9d86d6;
-  --lilac-soft: #ebe5f7;
-  --sky-soft: #dcebf6;
-  --danger: #b3362f;
-  --success: #1f6b40;
+  --bg: #060b14;
+  --surface: #0c1422;
+  --surface-2: #111b2d;
+  --ink: #e9edf3;
+  --muted: #98a3b5;
+  --faint: #1a2436;
+  --line: #243047;
+  --accent: #b9a4ff;
+  --accent-2: #5fd4c0;
+  --ghost: rgba(255, 255, 255, 0.035);
+  --grid: rgba(255, 255, 255, 0.028);
+  --glow-a: rgba(95, 212, 192, 0.1);
+  --glow-b: rgba(185, 164, 255, 0.1);
+  --danger: #ff9a9a;
+  --success: #7fe0b5;
+  --blend: screen;
+  --berry: #e8457c;
+  --grape: #8a63ff;
 
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
 
-  --radius: 18px;
-  --radius-lg: 28px;
-  /* Hauteur de l'en-tête collant : sert aussi au décalage des ancres et du focus */
-  --nav-h: 4.25rem;
-  --shadow: 0 1px 2px rgba(31, 26, 23, 0.04), 0 12px 32px -12px rgba(31, 26, 23, 0.14);
-  --shadow-hover: 0 2px 4px rgba(31, 26, 23, 0.05), 0 24px 48px -16px rgba(31, 26, 23, 0.22);
-  --container: 1160px;
+  --radius: 14px;
+  --nav-h: 5rem;
+  --container: 1000px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --grad: linear-gradient(100deg, var(--accent), #d9724a 30%, var(--lilac) 65%, var(--accent));
-  --glow-a: rgba(176, 80, 42, 0.22);
-  --glow-b: rgba(157, 134, 214, 0.26);
-  --glow-c: rgba(120, 180, 220, 0.2);
-
-  /* Logo — surimpression deux encres (voir Logo.vue) */
-  --logo-ink-o: #b0502a;
-  --logo-ink-b: #9d86d6;
-  --logo-blend: multiply;
-
-  color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  --bg: #141110;
-  --surface: #1d1917;
-  --ink: #f3ece4;
-  --muted: #a89e94;
-  --line: #342d29;
-  --accent: #e38a5f;
-  --accent-ink: #1b1210;
-  --accent-soft: #37241b;
-  --lilac: #b9a7ec;
-  --lilac-soft: #29243a;
-  --sky-soft: #1d2a35;
-  /* Éclaircis pour rester lisibles sur fond sombre (AA ≥ 4.5:1) */
-  --danger: #ef9a93;
-  --success: #74c999;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
-  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px -16px rgba(0, 0, 0, 0.75);
-  --glow-a: rgba(227, 138, 95, 0.16);
-  --glow-b: rgba(185, 167, 236, 0.16);
-  --glow-c: rgba(90, 150, 200, 0.12);
-
-  /* Encres plus sourdes : screen éclaircit, --accent/--lilac partiraient en blanc */
-  --logo-ink-o: #c96a3c;
-  --logo-ink-b: #7b63b8;
-  --logo-blend: screen;
 
   color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f5f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f5;
+  --ink: #111827;
+  --muted: #566074;
+  --faint: #e4e7ee;
+  --line: #d5dae4;
+  --accent: #5b3fd6;
+  --accent-2: #127a69;
+  --ghost: rgba(17, 24, 39, 0.03);
+  --grid: rgba(17, 24, 39, 0.04);
+  --glow-a: rgba(95, 212, 192, 0.16);
+  --glow-b: rgba(185, 164, 255, 0.2);
+  --danger: #b3261e;
+  --success: #17703f;
+  --blend: multiply;
+
+  color-scheme: light;
 }
 
 /* ---------- Base ---------- */
@@ -79,28 +65,34 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  /* L'en-tête collant ne doit masquer ni une ancre ni un élément qui reçoit le focus */
   scroll-padding-top: calc(var(--nav-h) + 1rem);
 }
 
 body {
   min-height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
+  /* Deux halos fixes et une grille fine : de la profondeur sans rien qui bouge */
+  background-image:
+    radial-gradient(60vmax 50vmax at 0% 0%, var(--glow-a), transparent 60%),
+    radial-gradient(60vmax 50vmax at 100% 70%, var(--glow-b), transparent 60%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, 120px 120px, 120px 120px;
+  background-attachment: fixed;
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  font-weight: 400;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1,
 h2,
-h3 {
-  font-family: var(--font-display);
+h3,
+h4 {
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 img {
@@ -112,7 +104,8 @@ a {
   color: inherit;
 }
 
-ul {
+ul,
+ol {
   list-style: none;
 }
 
@@ -126,141 +119,179 @@ textarea {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--bg);
 }
 
-/* ---------- Layout helpers ---------- */
+/* ---------- Layout ---------- */
 .container {
   width: min(100% - 2.5rem, var(--container));
   margin-inline: auto;
 }
 
 .section {
-  padding-block: clamp(4rem, 9vw, 7.5rem);
-  scroll-margin-top: calc(var(--nav-h) + 1rem);
+  position: relative;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+/* Grand mot fantôme en serif derrière chaque section */
+.ghost {
+  position: absolute;
+  z-index: -1;
+  top: clamp(1rem, 4vw, 3rem);
+  left: -0.05em;
+  font-family: var(--font-serif);
+  font-size: clamp(6rem, 20vw, 15rem);
+  line-height: 1;
+  color: var(--ghost);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  max-width: 100vw;
 }
 
 .section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.9rem;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 1.75rem;
-  height: 2px;
-  background: currentColor;
-  border-radius: 2px;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
 }
 
 .section-title {
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
-}
-
-.section-title em,
-.grad-text {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--accent);
-  background: var(--grad);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: grad-shift 8s linear infinite;
-  padding-right: 0.08em;
-}
-
-@keyframes grad-shift {
-  to {
-    background-position: -250% 0;
-  }
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .section-intro {
-  max-width: 34rem;
+  margin-top: 0.75rem;
+  max-width: 38rem;
   color: var(--muted);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Frise : rond + trait vertical ---------- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0.9rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline > li {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.tl-head h3 {
+  font-size: 1.2rem;
+}
+
+.tl-head small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.tl-body {
+  margin-top: 0.5rem;
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: 0.975rem;
+}
+
+/* ---------- Liens ---------- */
+.text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
+}
+
+.text-link:hover {
+  color: var(--accent);
+}
+
+/* Lien suivi d'une flèche qui s'allonge au survol */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.arrow-link svg {
+  width: 1.6rem;
+  height: 1rem;
+  transition: transform 0.3s var(--ease);
+}
+
+.arrow-link:hover svg {
+  transform: translateX(6px);
+}
+
+/* ---------- Boutons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   min-height: 3rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  border: 1.5px solid transparent;
-  font-weight: 700;
-  font-size: 0.975rem;
+  background: transparent;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.25s var(--ease), background-color 0.25s, border-color 0.25s, color 0.25s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  border-color: var(--ink);
 }
 
 .btn-primary {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
   background: var(--ink);
+  border-color: var(--ink);
   color: var(--bg);
-  box-shadow: 0 10px 30px -12px var(--glow-a);
-}
-
-/* Reflet qui balaie le bouton au survol */
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.7s var(--ease);
-}
-
-.btn-primary:hover::after {
-  transform: translateX(120%);
 }
 
 .btn-primary:hover {
   background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 16px 36px -12px var(--accent);
-}
-
-.btn-ghost {
-  border-color: var(--line);
-  background: var(--surface);
-}
-
-.btn-ghost:hover {
-  border-color: var(--ink);
+  border-color: var(--accent);
 }
 
 .btn svg {
@@ -287,162 +318,4 @@ textarea {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* ---------- Bascule de thème : le nouveau thème se déploie en cercle ---------- */
-/* Le fondu croisé par défaut superposerait les deux thèmes en gris pendant la
-   révélation : on le coupe pour ne garder que le cercle (animé dans NavBar.vue). */
-:root.theme-switch::view-transition-old(root),
-:root.theme-switch::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-:root.theme-switch::view-transition-old(root) {
-  z-index: 1;
-}
-
-:root.theme-switch::view-transition-new(root) {
-  z-index: 2;
-}
-
-/* Le cercle est déjà la transition : la fondre en plus rendrait le bord trouble */
-:root.theme-switch body {
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
-}
-
-/* ---------- Appear on scroll ---------- */
-.appear {
-  opacity: 0;
-  transform: translateY(40px);
-  filter: blur(6px);
-  transition: opacity 0.8s var(--ease), transform 1s var(--ease), filter 0.8s var(--ease);
-}
-
-.appear-in {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-/* Les cartes d'une section apparaissent en cascade */
-.appear [data-stagger] > * {
-  opacity: 0;
-  transform: translateY(28px) scale(0.98);
-  transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
-  transition-delay: calc(var(--i, 0) * 90ms + 150ms);
-}
-
-.appear-in [data-stagger] > * {
-  opacity: 1;
-  transform: none;
-}
-
-/* ---------- Ambiance : halos flous en arrière-plan ---------- */
-.aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.aurora span {
-  position: absolute;
-  width: 46vmax;
-  height: 46vmax;
-  border-radius: 50%;
-  filter: blur(80px);
-  animation: drift 26s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.aurora span:nth-child(1) {
-  top: -18vmax;
-  left: -12vmax;
-  background: var(--glow-b);
-}
-
-.aurora span:nth-child(2) {
-  top: 30%;
-  right: -20vmax;
-  background: var(--glow-a);
-  animation-duration: 32s;
-  animation-delay: -8s;
-}
-
-.aurora span:nth-child(3) {
-  bottom: -24vmax;
-  left: 25%;
-  background: var(--glow-c);
-  animation-duration: 38s;
-  animation-delay: -14s;
-}
-
-@keyframes drift {
-  50% {
-    transform: translate(8vmax, 6vmax) scale(1.12);
-  }
-  100% {
-    transform: translate(-6vmax, 10vmax) scale(0.94);
-  }
-}
-
-/* Grain léger pour un rendu « papier » */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ---------- Carte interactive : halo qui suit la souris ---------- */
-.spot {
-  --mx: 50%;
-  --my: 50%;
-  position: relative;
-  isolation: isolate;
-}
-
-.spot::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: 3;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: radial-gradient(260px circle at var(--mx) var(--my), var(--accent), var(--lilac) 40%, transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.35s;
-  pointer-events: none;
-}
-
-.spot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--lilac) 12%, transparent), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.35s;
-  pointer-events: none;
-}
-
-.spot:hover::before,
-.spot:hover::after {
-  opacity: 1;
 }

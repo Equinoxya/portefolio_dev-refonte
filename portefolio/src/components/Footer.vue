@@ -1,28 +1,29 @@
 <template>
   <footer class="footer">
     <div class="container inner">
-      <p class="sign">Ophélie <em>Bellissens</em></p>
-      <nav class="social" aria-label="Réseaux">
-        <a href="https://github.com/Equinoxya" target="_blank" rel="noopener noreferrer" aria-label="GitHub (nouvel onglet)"><Icon name="github" /></a>
-        <a href="https://www.linkedin.com/in/ophelie-bellissens-dev/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvel onglet)"><Icon name="linkedin" /></a>
+      <p>© {{ annee }} Ophélie Bellissens</p>
+      <nav class="social" :aria-label="t.socialLabel">
+        <a v-for="r in reseaux" :key="r.nom" :href="r.url" target="_blank" rel="noopener noreferrer">{{ r.nom }}</a>
+        <RouterLink :to="page('legal')">{{ t.legal }}</RouterLink>
       </nav>
-      <p class="small">
-        © {{ annee }} Ophélie Bellissens ·
-        <RouterLink to="/mentions-legales">Mentions légales</RouterLink>
-      </p>
     </div>
   </footer>
 </template>
 
 <script setup>
-import Icon from './Icon.vue'
+import { useLang } from '../i18n.js'
+import { reseaux } from '../data/reseaux.js'
+
+const { t, page } = useLang()
 const annee = new Date().getFullYear()
 </script>
 
 <style scoped>
 .footer {
   border-top: 1px solid var(--line);
-  padding-block: 2.5rem;
+  padding-block: 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .inner {
@@ -30,48 +31,22 @@ const annee = new Date().getFullYear()
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
-}
-
-.sign {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
-.sign em {
-  font-weight: 400;
-  color: var(--accent);
+  gap: 0.75rem 2rem;
 }
 
 .social {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
 }
 
 .social a {
-  display: grid;
-  place-items: center;
-  /* 44px : cible tactile recommandée sur iOS et Android */
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  transition: border-color 0.2s, color 0.2s;
+  padding-block: 0.6rem;
+  text-decoration: none;
 }
 
 .social a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.social svg {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-.small {
-  font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--ink);
+  text-decoration: underline;
 }
 </style>
