@@ -2,7 +2,7 @@
 
 Portfolio de développeuse web et IA, en formation Concepteur Développeur Intégrateur IA à Metz Numeric School.
 
-**Site en ligne : [opheliebellissens.netlify.app](https://opheliebellissens.netlify.app)**
+**Site en ligne : [equipouet.com](https://equipouet.com)**
 
 ## Contenu
 

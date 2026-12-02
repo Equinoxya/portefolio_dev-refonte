@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [
     vue(),
     Sitemap({
-      hostname: 'https://opheliebellissens.netlify.app', 
+      hostname: 'https://equipouet.com', 
       dynamicRoutes: ['/mentions-legales'],
     }),
   ],
