@@ -14,11 +14,9 @@
 
       <h2>Hébergement</h2>
       <p>
-        Netlify, Inc. — 101 2nd Street, San Francisco, CA 94105-2239, États-Unis<br />
-        <a href="mailto:support@netlify.com">support@netlify.com</a> —
-        <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">netlify.com</a>
+        Vercel Inc. — 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis<br />
+        <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a>
       </p>
-      <p>Netlify ne publie pas de numéro de téléphone : son support est assuré par courriel.</p>
 
       <h2>Propriété intellectuelle</h2>
       <p>
