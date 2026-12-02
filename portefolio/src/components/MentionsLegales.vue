@@ -1,28 +1,26 @@
 <template>
   <section class="section">
     <div class="container legal">
-      <h1 class="section-title">{{ m.titre }}</h1>
-      <p v-if="m.note" class="note">{{ m.note }}</p>
+      <h1 class="section-title">{{ l(mentions.titre) }}</h1>
+      <p v-if="l(mentions.note)" class="note">{{ l(mentions.note) }}</p>
 
-      <template v-for="s in m.sections" :key="s.titre">
-        <h2>{{ s.titre }}</h2>
-        <p v-for="(para, i) in s.paras" :key="i"><RichText :parts="para" /></p>
+      <template v-for="s in mentions.sections" :key="s.titre.fr">
+        <h2>{{ l(s.titre) }}</h2>
+        <p v-for="(para, i) in s.paras" :key="i"><RichText :text="l(para)" /></p>
       </template>
 
-      <p class="maj">{{ m.maj }}</p>
+      <p class="maj">{{ l(mentions.maj) }}</p>
       <RouterLink :to="page('home')" class="btn back">{{ t.backHome }}</RouterLink>
     </div>
   </section>
 </template>
 
 <script setup>
-import { computed } from 'vue'
 import RichText from './RichText.vue'
 import { mentions } from '../data/mentions.js'
 import { useLang } from '../i18n.js'
 
-const { lang, t, page } = useLang()
-const m = computed(() => mentions[lang.value])
+const { t, l, page } = useLang()
 </script>
 
 <style scoped>

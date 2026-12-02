@@ -37,10 +37,9 @@ function setMeta(selecteur, attribut, valeur) {
 
 router.afterEach((to) => {
   const lang = langDe(to.path)
-  const m = meta[lang]
   document.documentElement.lang = lang
-  document.title = to.meta.legal ? m.legalTitle : m.title
-  setMeta('meta[name="description"]', 'content', m.description)
+  document.title = (to.meta.legal ? meta.legalTitle : meta.title)[lang]
+  setMeta('meta[name="description"]', 'content', meta.description[lang])
   setMeta('link[rel="canonical"]', 'href', `https://equipouet.com${to.path === '/' ? '/' : to.path}`)
 })
 

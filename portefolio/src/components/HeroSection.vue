@@ -16,7 +16,7 @@
       <h1 id="hero-title">{{ t.heroTitle }}</h1>
 
       <p v-for="(para, i) in t.heroProse" :key="i" class="prose">
-        <RichText :parts="para" link-class="kw" />
+        <RichText :text="para" link-class="kw" :hint="t.cvHint" />
       </p>
 
       <RouterLink :to="{ path: page('home'), hash: '#projets' }" class="arrow-link more">
