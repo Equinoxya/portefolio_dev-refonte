@@ -12,27 +12,27 @@ export const pages = {
 }
 
 export const meta = {
-  title: { fr: 'Ophélie Bellissens, développeuse web et IA', en: 'Ophélie Bellissens, web and AI developer' },
-  legalTitle: { fr: 'Mentions légales, Ophélie Bellissens', en: 'Legal notice, Ophélie Bellissens' },
+  title: { fr: 'Ophélie, développeuse web et IA', en: 'Ophélie, web and AI developer' },
+  legalTitle: { fr: 'Mentions légales, Ophélie', en: 'Legal notice, Ophélie' },
   description: {
-    fr: "Portfolio d'Ophélie Bellissens, conceptrice développeuse intégratrice IA à Thionville et Metz : applications web, machine learning et LLM, projets et code source.",
-    en: 'Portfolio of Ophélie Bellissens, AI application designer and developer based in Thionville and Metz, France: web apps, machine learning and LLMs, with source code.',
+    fr: "Portfolio d'Ophélie, conceptrice développeuse intégratrice IA à Thionville et Metz : applications web, machine learning et LLM, projets et code source.",
+    en: 'Portfolio of Ophélie, AI application designer and developer based in Thionville and Metz, France: web apps, machine learning and LLMs, with source code.',
   },
 }
 
 const textes = {
   skip: { fr: "Aller au contenu", en: "Skip to content" },
-  homeLabel: { fr: "Ophélie Bellissens, accueil", en: "Ophélie Bellissens, home" },
+  homeLabel: { fr: "Ophélie, accueil", en: "Ophélie, home" },
   navLabel: { fr: "Navigation principale", en: "Main navigation" },
   themeToLight: { fr: "Activer le thème clair", en: "Switch to light theme" },
   themeToDark: { fr: "Activer le thème sombre", en: "Switch to dark theme" },
   menuOpen: { fr: "Ouvrir le menu", en: "Open menu" },
   menuClose: { fr: "Fermer le menu", en: "Close menu" },
   switchLang: { fr: "Read in English", en: "Lire en français" },
-  heroTitle: { fr: "Je suis Ophélie Bellissens", en: "I'm Ophélie Bellissens" },
+  heroTitle: { fr: "Je suis Ophélie", en: "I'm Ophélie" },
   seeMore: { fr: "Voir mes projets", en: "See my projects" },
   cvHint: { fr: " (PDF, 333 Ko)", en: " (PDF in French, 333 KB)" },
-  portraitAlt: { fr: "Portrait d'Ophélie Bellissens", en: "Portrait of Ophélie Bellissens" },
+  portraitAlt: { fr: "Portrait d'Ophélie", en: "Portrait of Ophélie" },
   inProgress: { fr: "En cours", en: "In progress" },
   projectsTitle: { fr: "Projets", en: "Projects" },
   projectsIntro: { fr: "Applications web, intégrations d'IA et sites clients, avec le code source quand il est public.", en: "Web apps, AI integrations and client websites, with source code when it is public." },
@@ -78,11 +78,11 @@ const textes = {
   heroProse: {
     fr: [
       "Conceptrice développeuse en intégration d'IA, entre Thionville et Metz. Je construis des applications web et j'y ajoute de l'IA quand elle sert vraiment : modèles de machine learning, LLM qui tournent en local, interfaces soignées. Vous trouverez mes [projets](#projets), mes [compétences](#competences) et mon [parcours](#parcours) plus bas.",
-      "Illustratrice à côté, j'accorde autant d'attention au rendu qu'au code. Un stage, une alternance ou un projet en tête ? [Écrivez-moi](#contact), ou téléchargez mon [CV](/cv-ophelie-bellissens.pdf).",
+      "Illustratrice à côté, j'accorde autant d'attention au rendu qu'au code. Un stage, une alternance ou un projet en tête ? [Écrivez-moi](#contact), ou téléchargez mon [CV](/cv-ophelie.pdf).",
     ],
     en: [
       'AI application designer and developer, based between Thionville and Metz, France. I build web apps and add AI where it actually helps: machine learning models, LLMs running locally, carefully made interfaces. You will find my [projects](#projets), [skills](#competences) and [background](#parcours) below.',
-      'I also illustrate, so I care as much about how things look as about the code. An internship, a work-study position or a project in mind? [Write to me](#contact), or download my [résumé](/cv-ophelie-bellissens.pdf) (in French).',
+      'I also illustrate, so I care as much about how things look as about the code. An internship, a work-study position or a project in mind? [Write to me](#contact), or download my [résumé](/cv-ophelie.pdf) (in French).',
     ],
   },
   toFix: {

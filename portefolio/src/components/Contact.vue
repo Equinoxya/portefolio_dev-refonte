@@ -11,7 +11,7 @@
             <a :href="r.url" target="_blank" rel="noopener noreferrer"><Icon :name="r.icone" /> {{ r.nom }}</a>
           </li>
           <li>
-            <a href="/cv-ophelie-bellissens.pdf" download>
+            <a href="/cv-ophelie.pdf" download>
               <Icon name="download" /> {{ t.downloadCv }}<span class="sr-only">{{ t.cvHint }}</span>
             </a>
           </li>

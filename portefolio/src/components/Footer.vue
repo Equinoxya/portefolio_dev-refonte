@@ -1,7 +1,7 @@
 <template>
   <footer class="footer">
     <div class="container inner">
-      <p>© {{ annee }} Ophélie Bellissens</p>
+      <p>© {{ annee }} Ophélie</p>
       <nav class="social" :aria-label="t.socialLabel">
         <a v-for="r in reseaux" :key="r.nom" :href="r.url" target="_blank" rel="noopener noreferrer">{{ r.nom }}</a>
         <RouterLink :to="page('legal')">{{ t.legal }}</RouterLink>

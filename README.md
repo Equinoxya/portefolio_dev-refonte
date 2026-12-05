@@ -1,4 +1,4 @@
-# Portfolio — Ophélie Bellissens
+# Portfolio — Ophélie
 
 Portfolio de développeuse web et IA, en formation Concepteur Développeur Intégrateur IA à Metz Numeric School.
 
@@ -7,7 +7,7 @@ Portfolio de développeuse web et IA, en formation Concepteur Développeur Inté
 ## Contenu
 
 - Présentation et liens (GitHub, LinkedIn)
-- CV en téléchargement (`public/cv-ophelie-bellissens.pdf`)
+- CV en téléchargement (`public/cv-ophelie.pdf`)
 - Projets récents avec liens vers le code source ou le site en ligne
 - Compétences : IA et données, back-end, front-end, bases de données et DevOps
 - Parcours : formations et stages
@@ -97,6 +97,6 @@ Variables d'environnement à déclarer sur Netlify : les trois variables `VITE_E
 
 ## Auteure
 
-**Ophélie Bellissens** — [GitHub](https://github.com/Equinoxya) · [LinkedIn](https://www.linkedin.com/in/ophelie-bellissens-dev/)
+**Ophélie** — [GitHub](https://github.com/Equinoxya) · [LinkedIn](https://www.linkedin.com/in/ophelie-bellissens-dev/)
 
-© 2026 Ophélie Bellissens. Tous droits réservés : le code est consultable, mais les contenus (textes, photos, visuels) ne sont pas réutilisables sans autorisation.
+© 2026 Ophélie. Tous droits réservés : le code est consultable, mais les contenus (textes, photos, visuels) ne sont pas réutilisables sans autorisation.

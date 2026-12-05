@@ -3,7 +3,7 @@
     <div class="container nav-inner">
       <RouterLink :to="page('home')" class="brand" :aria-label="t.homeLabel">
         <Logo />
-        <span class="brand-name">Ophélie Bellissens</span>
+        <span class="brand-name">Ophélie</span>
       </RouterLink>
 
       <nav id="menu" class="links" :class="{ open }" :aria-label="t.navLabel">

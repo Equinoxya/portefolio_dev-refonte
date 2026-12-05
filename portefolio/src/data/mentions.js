@@ -10,7 +10,7 @@ export const mentions = {
     {
       titre: { fr: 'Éditrice du site', en: 'Site publisher' },
       paras: [
-        'Ophélie Bellissens, Thionville, France',
+        'Ophélie, Thionville, France',
         MAIL,
         {
           fr: 'Site personnel à vocation professionnelle, sans activité commerciale et non immatriculé au RCS.',
@@ -20,7 +20,7 @@ export const mentions = {
     },
     {
       titre: { fr: 'Directrice de la publication', en: 'Publication director' },
-      paras: ['Ophélie Bellissens'],
+      paras: ['Ophélie'],
     },
     {
       titre: { fr: 'Hébergement', en: 'Hosting' },
@@ -44,8 +44,8 @@ export const mentions = {
       titre: { fr: 'Données personnelles', en: 'Personal data' },
       paras: [
         {
-          fr: `**Responsable du traitement :** Ophélie Bellissens, ${MAIL}.`,
-          en: `**Data controller:** Ophélie Bellissens, ${MAIL}.`,
+          fr: `**Responsable du traitement :** Ophélie, ${MAIL}.`,
+          en: `**Data controller:** Ophélie, ${MAIL}.`,
         },
         {
           fr: '**Données collectées :** le formulaire de contact recueille votre nom, votre adresse email et le contenu de votre message.',

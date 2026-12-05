@@ -1,6 +1,6 @@
 # CV
 
-Source du CV publié sur le portfolio (`portefolio/public/cv-ophelie-bellissens.pdf`).
+Source du CV publié sur le portfolio (`portefolio/public/cv-ophelie.pdf`).
 
 Le CV est écrit en HTML pour rester modifiable et reprendre l'identité du site :
 mêmes polices (Fraunces et Manrope) et même accent que `portefolio/src/assets/main.css`.
@@ -11,7 +11,7 @@ mêmes polices (Fraunces et Manrope) et même accent que `portefolio/src/assets/
 
 ```bash
 node render.mjs
-cp cv.pdf ../portefolio/public/cv-ophelie-bellissens.pdf
+cp cv.pdf ../portefolio/public/cv-ophelie.pdf
 ```
 
 Les polices sont chargées depuis `portefolio/node_modules`, donc `npm install`
