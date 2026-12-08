@@ -41,7 +41,7 @@ const textes = {
   devlog: { fr: "Lire les devlogs", en: "Read the devlogs" },
   newTab: { fr: "nouvel onglet", en: "new tab" },
   techLabel: { fr: "Technologies", en: "Technologies" },
-  olderTitle: { fr: "Projets de formation, 2022 à 2023", en: "Training projects, 2022 to 2023" },
+  olderTitle: { fr: "Projets de formation", en: "Training projects" },
   skillsTitle: { fr: "Compétences", en: "Skills" },
   skillsIntro: { fr: "Du modèle de données à l'interface, avec une spécialisation en intelligence artificielle.", en: "From data model to interface, with a focus on artificial intelligence." },
   pathTitle: { fr: "Parcours", en: "Background" },
