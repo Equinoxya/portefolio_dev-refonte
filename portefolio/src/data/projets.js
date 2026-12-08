@@ -3,6 +3,26 @@ const GH = 'https://github.com/Equinoxya'
 // Les champs { fr, en } sont traduits ; les autres valent pour les deux langues.
 export const projetsRecents = [
   {
+    nom: 'Equipouet Devlogs',
+    contexte: { fr: 'Application web, en production', en: 'Web app, live' },
+    description: {
+      fr: "Site de devlogs bilingue avec espace admin protégé (rôles vérifiés côté serveur), publication programmée, newsletter en double opt-in, partage automatique sur Bluesky et commentaires modérés.",
+      en: 'A bilingual devlog site with a protected admin area (roles checked on the server), scheduled publishing, a double opt-in newsletter, automatic Bluesky sharing and moderated comments.',
+    },
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Resend'],
+    site: 'https://equipouet-devlogs.vercel.app',
+  },
+  {
+    nom: { fr: 'Mod romance Baldur’s Gate 3', en: 'Baldur’s Gate 3 romance mod' },
+    contexte: { fr: 'Modding narratif, projet de fan', en: 'Narrative modding, fan project' },
+    description: {
+      fr: "Romance complète avec Enver Gortash : scènes, quêtes, réactions des compagnons et une fin alternative insérée dans une scène du jeu d'origine sans casser la suite, avec le Toolkit officiel de Larian.",
+      en: "A full romance with Enver Gortash: scenes, quests, companion reactions and an alternative ending inserted into an original game scene without breaking the story, built with Larian's official Toolkit.",
+    },
+    tags: [{ fr: 'Toolkit Larian', en: 'Larian Toolkit' }, 'Scripting', 'Blender', { fr: 'Narration', en: 'Narrative design' }],
+    devlog: 'https://equipouet-devlogs.vercel.app/devlog',
+  },
+  {
     nom: 'Agent IA Vidéo',
     contexte: { fr: 'IA agentique, 100 % local', en: 'Agentic AI, fully local' },
     description: {

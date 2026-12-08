@@ -38,6 +38,7 @@ const textes = {
   projectsIntro: { fr: "Applications web, intégrations d'IA et sites clients, avec le code source quand il est public.", en: "Web apps, AI integrations and client websites, with source code when it is public." },
   site: { fr: "Voir le site", en: "Visit site" },
   code: { fr: "Code source", en: "Source code" },
+  devlog: { fr: "Lire les devlogs", en: "Read the devlogs" },
   newTab: { fr: "nouvel onglet", en: "new tab" },
   techLabel: { fr: "Technologies", en: "Technologies" },
   olderTitle: { fr: "Projets de formation, 2022 à 2023", en: "Training projects, 2022 to 2023" },

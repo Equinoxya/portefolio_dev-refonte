@@ -21,6 +21,7 @@ const nom = computed(() => l(props.projet.nom))
 const liens = computed(() =>
   [
     props.projet.site && { url: props.projet.site, label: t.value.site },
+    props.projet.devlog && { url: props.projet.devlog, label: t.value.devlog },
     props.projet.repo && { url: props.projet.repo, label: t.value.code },
   ].filter(Boolean),
 )
