@@ -38,10 +38,10 @@ const textes = {
   projectsIntro: { fr: "Applications web, intégrations d'IA et sites clients, avec le code source quand il est public.", en: "Web apps, AI integrations and client websites, with source code when it is public." },
   site: { fr: "Voir le site", en: "Visit site" },
   code: { fr: "Code source", en: "Source code" },
+  devlog: { fr: "Lire les devlogs", en: "Read the devlogs" },
   newTab: { fr: "nouvel onglet", en: "new tab" },
   techLabel: { fr: "Technologies", en: "Technologies" },
   olderTitle: { fr: "Projets de formation, 2022 à 2023", en: "Training projects, 2022 to 2023" },
-  previewOf: { fr: "Aperçu du projet", en: "Preview of" },
   skillsTitle: { fr: "Compétences", en: "Skills" },
   skillsIntro: { fr: "Du modèle de données à l'interface, avec une spécialisation en intelligence artificielle.", en: "From data model to interface, with a focus on artificial intelligence." },
   pathTitle: { fr: "Parcours", en: "Background" },
@@ -78,11 +78,11 @@ const textes = {
   heroProse: {
     fr: [
       "Conceptrice développeuse en intégration d'IA, entre Thionville et Metz. Je construis des applications web et j'y ajoute de l'IA quand elle sert vraiment : modèles de machine learning, LLM qui tournent en local, interfaces soignées. Vous trouverez mes [projets](#projets), mes [compétences](#competences) et mon [parcours](#parcours) plus bas.",
-      "Illustratrice à côté, j'accorde autant d'attention au rendu qu'au code. Un stage, une alternance ou un projet en tête ? [Écrivez-moi](#contact), ou téléchargez mon [CV](/cv-ophelie.pdf).",
+      "[Illustratrice](https://equipouet.netlify.app/) à côté, j'accorde autant d'attention au rendu qu'au code. Un stage, une alternance ou un projet en tête ? [Écrivez-moi](#contact), ou téléchargez mon [CV](/cv-ophelie.pdf).",
     ],
     en: [
       'AI application designer and developer, based between Thionville and Metz, France. I build web apps and add AI where it actually helps: machine learning models, LLMs running locally, carefully made interfaces. You will find my [projects](#projets), [skills](#competences) and [background](#parcours) below.',
-      'I also illustrate, so I care as much about how things look as about the code. An internship, a work-study position or a project in mind? [Write to me](#contact), or download my [résumé](/cv-ophelie.pdf) (in French).',
+      'I also [illustrate](https://equipouet.netlify.app/), so I care as much about how things look as about the code. An internship, a work-study position or a project in mind? [Write to me](#contact), or download my [résumé](/cv-ophelie.pdf) (in French).',
     ],
   },
   toFix: {

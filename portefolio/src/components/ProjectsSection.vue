@@ -22,12 +22,9 @@
       <h3 class="sub-title">{{ t.olderTitle }}</h3>
       <ul class="archive">
         <li v-for="p in projetsAnterieurs" :key="l(p.nom)" class="old">
-          <img :src="p.image" :alt="`${t.previewOf} ${l(p.nom)}`" width="800" height="450" loading="lazy" decoding="async" />
-          <div class="old-body">
-            <h4>{{ l(p.nom) }}</h4>
-            <p>{{ l(p.description) }}</p>
-            <ProjectLinks :projet="p" variant="text" />
-          </div>
+          <h4>{{ l(p.nom) }}</h4>
+          <p>{{ l(p.description) }}</p>
+          <ProjectLinks :projet="p" variant="text" />
         </li>
       </ul>
     </div>
@@ -106,32 +103,41 @@ const teintes = [170, 260, 30, 200, 330, 120]
 }
 
 .archive {
+  border-top: 1px solid var(--line);
+}
+
+.old {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
-  gap: 1.25rem;
-}
-
-.old img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.old-body {
-  padding-top: 0.7rem;
+  grid-template-columns: 16rem 1fr 13rem;
+  align-items: baseline;
+  gap: 0.4rem 2rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .old h4 {
   font-size: 1rem;
+  font-weight: 600;
 }
 
 .old p {
-  margin-top: 0.15rem;
-  font-size: 0.875rem;
+  font-size: 0.925rem;
   line-height: 1.55;
   color: var(--muted);
 }
 
+.old :deep(.project-links) {
+  margin-top: 0;
+  justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+  .old {
+    grid-template-columns: 1fr;
+  }
+
+  .old :deep(.project-links) {
+    justify-content: flex-start;
+  }
+}
 </style>
